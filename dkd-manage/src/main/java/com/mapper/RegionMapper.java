@@ -3,6 +3,8 @@ package com.mapper;
 import com.domain.Region;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
+import java.util.List;
+
 /**
 * @author Admin
 * @description 针对表【tb_region(区域表)】的数据库操作Mapper
@@ -11,6 +13,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 */
 public interface RegionMapper extends BaseMapper<Region> {
 
+    List<Region> selectRegionList(Region region);
 }
 
 
