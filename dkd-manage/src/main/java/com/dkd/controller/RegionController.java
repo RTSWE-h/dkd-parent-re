@@ -1,16 +1,17 @@
-package com.controller;
+package com.dkd.controller;
 
 import com.dkd.common.core.controller.BaseController;
-import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
-import com.domain.Region;
-import com.service.RegionService;
+import com.dkd.domain.Region;
+import com.dkd.domain.vo.RegionVo;
+import com.dkd.service.RegionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("manage/region")
@@ -22,6 +23,7 @@ public class RegionController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo list(Region region){
         startPage();
-        return getDataTable(regionService.selectRegionList(region));
+        List<RegionVo> voList = regionService.selectRegionVoList(region);
+        return getDataTable(voList);
     }
 }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.RegionMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.Region">
+            <id property="id" column="id" />
+            <result property="regionName" column="region_name" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="createBy" column="create_by" />
+            <result property="updateBy" column="update_by" />
+            <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="Base_Column_List">select
+        id,region_name,create_time,update_time,create_by,update_by,
+        remark from tb_region
+    </sql>
+    <select id="selectRegionList" resultType="com.dkd.domain.Region">
+        <include refid="Base_Column_List"/>
+        <where>
+            <if test="regionName != null  and regionName != ''"> and region_name like concat('%', #{regionName}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectRegionVoList" resultType="com.dkd.domain.vo.RegionVo">
+        select r.*,count(n.id) as node_count from tb_region r left join tb_node n on r.id=n.region_id
+        <where>
+            <if test="regionName != null  and regionName != ''"> and r.region_name like concat('%', #{regionName}, '%')</if>
+        </where>
+        group by r.id
+    </select>
+
+</mapper>

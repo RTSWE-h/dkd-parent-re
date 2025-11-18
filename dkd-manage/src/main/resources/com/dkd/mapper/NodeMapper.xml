@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.NodeMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.Node">
+        <id property="id"    column="id"    />
+        <result property="nodeName"    column="node_name"    />
+        <result property="address"    column="address"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="regionId"    column="region_id"    />
+        <result property="partnerId"    column="partner_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="Base_Column_List">select
+        id,node_name,address,business_type,region_id,partner_id,
+        create_time,update_time,create_by,update_by,remark from  tb_node
+    </sql>
+    <select id="selectNodeList" resultType="com.dkd.domain.Node">
+        <include refid="Base_Column_List"/>
+        <where>
+            <if test="nodeName != null  and nodeName != ''"> and node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="regionId != null "> and region_id = #{regionId}</if>
+            <if test="partnerId != null "> and partner_id = #{partnerId}</if>
+        </where>
+    </select>
+
+    <select id="selectNodeVoList" resultType="com.dkd.domain.vo.NodeVo">
+        select n.*,r.region_name,p.partner_name from tb_node n
+        left join tb_region r on n.region_id = r.id
+        left join tb_partner p on n.partner_id = p.id
+        <where>
+            <if test="nodeName != null  and nodeName != ''"> and node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="regionId != null "> and region_id = #{regionId}</if>
+            <if test="partnerId != null "> and partner_id = #{partnerId}</if>
+        </where>
+        group by n.id
+    </select>
+</mapper>
