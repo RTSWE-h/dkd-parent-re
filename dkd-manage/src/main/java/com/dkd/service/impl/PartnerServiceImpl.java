@@ -27,6 +27,16 @@ public class PartnerServiceImpl extends ServiceImpl<PartnerMapper, Partner>
     public List<PartnerVo> selectPartnerVoList(Partner partner) {
         return getBaseMapper().selectPartnerVoList(partner);
     }
+
+    @Override
+    public int insertPartner(Partner partner) {
+        return getBaseMapper().insertPartner(partner);
+    }
+
+    @Override
+    public int updatePartner(Partner partner) {
+        return getBaseMapper().updatePartner(partner);
+    }
 }
 
 

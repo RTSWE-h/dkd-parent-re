@@ -17,6 +17,10 @@ public interface PartnerMapper extends BaseMapper<Partner> {
     List<Partner> selectPartnerList(Partner partner);
 
     List<PartnerVo> selectPartnerVoList(Partner partner);
+
+    int insertPartner(Partner partner);
+
+    int updatePartner(Partner partner);
 }
 
 
