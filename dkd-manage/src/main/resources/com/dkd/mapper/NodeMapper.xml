@@ -18,10 +18,57 @@
         <result property="remark"    column="remark"    />
     </resultMap>
 
-    <sql id="Base_Column_List">select
+    <sql id="Base_Column_List">
         id,node_name,address,business_type,region_id,partner_id,
-        create_time,update_time,create_by,update_by,remark from  tb_node
+        create_time,update_time,create_by,update_by,remark
     </sql>
+
+    <insert id="insertNode" parameterType="com.dkd.domain.Node">
+        insert into tb_node
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null and id != ''">id,</if>
+            <if test="nodeName != null and nodeName != ''">node_name,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="businessType != null and businessType != ''">business_type,</if>
+            <if test="regionId != null and regionId != ''">region_id,</if>
+            <if test="partnerId != null and partnerId != ''">partner_id,</if>
+            <if test="createTime != null and createTime != ''">create_time,</if>
+            <if test="updateTime != null and updateTime != ''">update_time,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="updateBy != null and updateBy != ''">update_by,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null and id != ''">#{id},</if>
+            <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="businessType != null and businessType != ''">#{businessType},</if>
+            <if test="regionId != null and regionId != ''">#{regionId},</if>
+            <if test="partnerId != null and partnerId != ''">#{partnerId},</if>
+            <if test="createTime != null and createTime != ''">#{createTime},</if>
+            <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="updateBy != null and updateBy != ''">#{updateBy},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateNode" parameterType="com.dkd.domain.Node">
+        update tb_node
+        <set>
+            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="businessType != null and businessType != ''">business_type = #{businessType},</if>
+            <if test="regionId != null and regionId != ''">region_id = #{regionId},</if>
+            <if test="partnerId != null and partnerId != ''">partner_id = #{partnerId},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteNodeById" parameterType="Integer">
+        delete from tb_node where id = #{id}
+    </delete>
+
     <select id="selectNodeList" resultType="com.dkd.domain.Node">
         <include refid="Base_Column_List"/>
         <where>
@@ -42,4 +89,9 @@
         </where>
         group by n.id
     </select>
+
+    <select id="selectNodeById" resultType="com.dkd.domain.Node">
+        select <include refid="Base_Column_List"/> from tb_node where id = #{id}
+    </select>
+
 </mapper>

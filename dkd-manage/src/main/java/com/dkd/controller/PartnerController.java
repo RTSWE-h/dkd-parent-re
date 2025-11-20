@@ -3,6 +3,7 @@ package com.dkd.controller;
 import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
+import com.dkd.common.utils.SecurityUtils;
 import com.dkd.domain.Partner;
 import com.dkd.domain.vo.PartnerVo;
 import com.dkd.service.PartnerService;
@@ -18,6 +19,11 @@ public class PartnerController extends BaseController {
     @Autowired
     PartnerService partnerService;
 
+    /**
+     * 获取列表
+     * @param partner
+     * @return
+     */
     @PreAuthorize("@ss.hasPermi('manage:partner:list')")
     @GetMapping("/list")
     public TableDataInfo list(Partner partner){
@@ -26,14 +32,61 @@ public class PartnerController extends BaseController {
         return getDataTable(voList);
     }
 
+    /**
+     * 获取详情
+     * @param id
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('manage:partner:query')")
+    @GetMapping("/{id}")
+    public AjaxResult getInfo(@PathVariable Integer id){
+        return success(partnerService.selectPartnerById(id));
+    }
+
+    /**
+     * 添加
+     * @param partner
+     * @return
+     */
     @PostMapping
     @PreAuthorize("@ss.hasPermi('manage:partner:add')")
     public AjaxResult add(@RequestBody Partner partner){
         return toAjax(partnerService.insertPartner(partner));
     }
 
+    /**
+     * 修改
+     * @param partner
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('manage:partner:edit')")
     @PutMapping
     public AjaxResult update(@RequestBody Partner partner){
+        return toAjax(partnerService.updatePartner(partner));
+    }
+
+    /**
+     * 删除
+     * @param id
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('manage:partner:remove')")
+    @DeleteMapping("/{id}")
+    public AjaxResult remove(@PathVariable Integer id){
+        return toAjax(partnerService.deletePartnerById(id));
+    }
+
+    /**
+     * 重置合作商密码
+     * @param id
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('manage:partner:resetPwd')")
+    @PutMapping("/resetPwd/{id}")
+    public AjaxResult resetPwd(@PathVariable Integer id){
+        Partner partner = new Partner();
+        partner.setId(id);
+        partner.setPassword(SecurityUtils.encryptPassword("123456"));
         return toAjax(partnerService.updatePartner(partner));
     }
 

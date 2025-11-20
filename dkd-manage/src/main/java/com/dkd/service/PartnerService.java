@@ -40,4 +40,18 @@ public interface PartnerService extends IService<Partner> {
      * @return
      */
     int updatePartner(Partner partner);
+
+    /**
+     * 根据id查询合作商
+     * @param id
+     * @return
+     */
+    Partner selectPartnerById(Integer id);
+
+    /**
+     * 根据id删除合作商
+     * @param id
+     * @return
+     */
+    int deletePartnerById(Integer id);
 }

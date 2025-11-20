@@ -27,6 +27,26 @@ public class NodeServiceImpl extends ServiceImpl<NodeMapper, Node>
     public List<NodeVo> selectNodeVoList(Node node) {
         return getBaseMapper().selectNodeVoList(node);
     }
+
+    @Override
+    public Node selectNodeById(Integer id) {
+        return getBaseMapper().selectNodeById(id);
+    }
+
+    @Override
+    public int insertNode(Node node) {
+        return getBaseMapper().insertNode(node);
+    }
+
+    @Override
+    public int updateNode(Node node) {
+        return getBaseMapper().updateNode(node);
+    }
+
+    @Override
+    public int deleteNodeById(Integer id) {
+        return getBaseMapper().deleteNodeById(id);
+    }
 }
 
 

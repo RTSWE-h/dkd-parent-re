@@ -1,6 +1,7 @@
 package com.dkd.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dkd.domain.Node;
 import com.dkd.domain.Region;
 import com.dkd.domain.vo.RegionVo;
 import com.dkd.service.RegionService;
@@ -26,6 +27,26 @@ public class RegionServiceImpl extends ServiceImpl<RegionMapper, Region>
     @Override
     public List<RegionVo> selectRegionVoList(Region region) {
         return getBaseMapper().selectRegionVoList(region);
+    }
+
+    @Override
+    public Region selectRegionById(Integer id) {
+        return getBaseMapper().selectRegionById(id);
+    }
+
+    @Override
+    public int insertRegion(Region region) {
+        return getBaseMapper().insertRegion(region);
+    }
+
+    @Override
+    public int updateRegion(Region region) {
+        return getBaseMapper().updateRegion(region);
+    }
+
+    @Override
+    public int deleteRegionById(Integer id) {
+        return getBaseMapper().deleteRegionById(id);
     }
 }
 

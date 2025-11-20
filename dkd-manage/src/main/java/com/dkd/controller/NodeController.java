@@ -1,15 +1,14 @@
 package com.dkd.controller;
 
 import com.dkd.common.core.controller.BaseController;
+import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.domain.Node;
 import com.dkd.domain.vo.NodeVo;
 import com.dkd.service.NodeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -17,13 +16,62 @@ import java.util.List;
 @RequestMapping("manage/node")
 public class NodeController extends BaseController {
     @Autowired
-    NodeService nodeService;
+    private NodeService nodeService;
 
+    /**
+     * 查询节点列表
+     * @param node 查询条件
+     * @return 节点列表数据
+     */
     @PreAuthorize("@ss.hasPermi('manage:node:list')")
     @GetMapping("/list")
     public TableDataInfo list(Node node){
         startPage();
         List<NodeVo> voList = nodeService.selectNodeVoList(node);
         return getDataTable(voList);
+    }
+
+    /**
+     * 获取节点详情
+     * @param id 节点ID
+     * @return 节点详情
+     */
+    @PreAuthorize("@ss.hasPermi('manage:vm:list')") // 修正权限注解
+    @GetMapping("/{id}")
+    public AjaxResult getInfo(@PathVariable Integer id) {
+        return success(nodeService.selectNodeById(id));
+    }
+
+    /**
+     * 新增节点
+     * @param node 节点信息
+     * @return 操作结果
+     */
+    @PreAuthorize("@ss.hasPermi('manage:node:add')")
+    @PostMapping
+    public AjaxResult add(@RequestBody Node node) {
+        return toAjax(nodeService.insertNode(node));
+    }
+
+    /**
+     * 修改节点
+     * @param node 节点信息
+     * @return 操作结果
+     */
+    @PreAuthorize("@ss.hasPermi('manage:node:edit')")
+    @PutMapping
+    public AjaxResult edit(@RequestBody Node node) {
+        return toAjax(nodeService.updateNode(node));
+    }
+
+    /**
+     * 删除节点
+     * @param id 节点ID
+     * @return 操作结果
+     */
+    @PreAuthorize("@ss.hasPermi('manage:node:remove')")
+    @DeleteMapping("/{id}")
+    public AjaxResult remove(@PathVariable Integer id) {
+        return toAjax(nodeService.deleteNodeById(id));
     }
 }

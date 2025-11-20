@@ -14,11 +14,45 @@ import java.util.List;
 */
 public interface NodeMapper extends BaseMapper<Node> {
 
+    /**
+     * 查询节点列表
+     * @param node 查询条件
+     * @return 节点列表
+     */
     List<Node> selectNodeList(Node node);
 
+    /**
+     * 查询节点VO列表（包含区域和合作商信息）
+     * @param node 查询条件
+     * @return 节点VO列表
+     */
     List<NodeVo> selectNodeVoList(Node node);
+
+    /**
+     * 根据ID查询节点
+     * @param id 节点ID
+     * @return 节点信息
+     */
+    Node selectNodeById(Integer id);
+
+    /**
+     * 新增节点
+     * @param node 节点信息
+     * @return 影响行数
+     */
+    int insertNode(Node node);
+
+    /**
+     * 更新节点
+     * @param node 节点信息
+     * @return 影响行数
+     */
+    int updateNode(Node node);
+
+    /**
+     * 根据ID删除节点
+     * @param id 节点ID
+     * @return 影响行数
+     */
+    int deleteNodeById(Integer id);
 }
-
-
-
-
