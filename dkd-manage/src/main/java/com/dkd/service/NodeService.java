@@ -50,8 +50,8 @@ public interface NodeService extends IService<Node> {
 
     /**
      * 根据ID删除节点
-     * @param id 节点ID
+     * @param ids 节点ID
      * @return 影响行数
      */
-    int deleteNodeById(Integer id);
+    int deleteNodeByIds(Integer[] ids);
 }

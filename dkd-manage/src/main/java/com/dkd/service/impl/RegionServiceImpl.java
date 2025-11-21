@@ -45,8 +45,8 @@ public class RegionServiceImpl extends ServiceImpl<RegionMapper, Region>
     }
 
     @Override
-    public int deleteRegionById(Integer id) {
-        return getBaseMapper().deleteRegionById(id);
+    public int deleteRegionByIds(Integer[] ids) {
+        return getBaseMapper().deleteRegionByIds(ids);
     }
 }
 

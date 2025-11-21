@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.RoleMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.Role">
+            <id property="roleId" column="role_id" />
+            <result property="roleCode" column="role_code" />
+            <result property="roleName" column="role_name" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        role_id,role_code,role_name
+    </sql>
+
+    <insert id="insertRole" parameterType="com.dkd.domain.Role">
+        insert into tb_role
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null and id !=''">id=#{id},</if>
+            <if test="roleCode != null and roleCode !=''">role_code= #{roleCode},</if>
+            <if test="roleName != null and roleName !=''">role_name= #{roleName},</if>
+        </trim>
+        <trim prefix="value (" suffixOverrides="," suffix=")">
+            <if test="id != null and id !=''">#{id},</if>
+            <if test="roleCode != null and roleCode !=''">#{roleCode},</if>
+            <if test="roleName != null and roleName !=''">#{roleName},</if>
+        </trim>
+    </insert>
+
+    <update id="updateRole" parameterType="Integer">
+        update tb_role
+        <set>
+            <if test="id != null and id !=''">id= #{id},</if>
+            <if test="roleCode != null and roleCode !=''">role_code= #{roleCode},</if>
+            <if test="roleName != null and roleName !=''">role_name= #{roleName},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRoleByIds" parameterType="Integer[]">
+        delete from tb_emp where id in
+        <foreach collection="array" separator="," item="id" close=")" open="(">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectRoleList" resultType="com.dkd.domain.Role">
+        select <include refid="Base_Column_List"/> from tb_role
+    </select>
+
+    <select id="selectRoleById" resultType="com.dkd.domain.Role">
+        select <include refid="Base_Column_List"/> from tb_role where id = #{id}
+    </select>
+</mapper>

@@ -44,8 +44,8 @@ public class NodeServiceImpl extends ServiceImpl<NodeMapper, Node>
     }
 
     @Override
-    public int deleteNodeById(Integer id) {
-        return getBaseMapper().deleteNodeById(id);
+    public int deleteNodeByIds(Integer[] ids) {
+        return getBaseMapper().deleteNodeByIds(ids);
     }
 }
 

@@ -50,8 +50,8 @@ public interface PartnerService extends IService<Partner> {
 
     /**
      * 根据id删除合作商
-     * @param id
+     * @param ids
      * @return
      */
-    int deletePartnerById(Integer id);
+    int deletePartnerByIds(Integer[] ids);
 }

@@ -54,8 +54,11 @@
         where id=#{id}
     </update>
 
-    <delete id="deleteRegionById" parameterType="Integer">
-        delete from tb_region where id=#{id}
+    <delete id="deleteRegionByIds" parameterType="Integer[]">
+        delete from tb_region where id in
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
 
     <select id="selectRegionList" resultType="com.dkd.domain.Region">

@@ -70,8 +70,8 @@ public class RegionController extends BaseController {
      * @return 操作结果
      */
     @PreAuthorize("@ss.hasPermi('manage:region:remove')")
-    @DeleteMapping("/{id}")
-    public AjaxResult remove(@PathVariable Integer id){
-        return toAjax(regionService.deleteRegionById(id));
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Integer[] ids){
+        return toAjax(regionService.deleteRegionByIds(ids));
     }
 }

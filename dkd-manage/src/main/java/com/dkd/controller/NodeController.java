@@ -66,12 +66,12 @@ public class NodeController extends BaseController {
 
     /**
      * 删除节点
-     * @param id 节点ID
+     * @param ids 节点ID
      * @return 操作结果
      */
     @PreAuthorize("@ss.hasPermi('manage:node:remove')")
-    @DeleteMapping("/{id}")
-    public AjaxResult remove(@PathVariable Integer id) {
-        return toAjax(nodeService.deleteNodeById(id));
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Integer[] ids) {
+        return toAjax(nodeService.deleteNodeByIds(ids));
     }
 }

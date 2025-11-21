@@ -52,8 +52,8 @@ public interface RegionService extends IService<Region> {
 
     /**
      * 根据ID删除区域
-     * @param id 区域ID
+     * @param ids 区域ID
      * @return 影响行数
      */
-    int deleteRegionById(Integer id);
+    int deleteRegionByIds(Integer[] ids);
 }

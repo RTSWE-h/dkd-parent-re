@@ -65,8 +65,11 @@
         where id = #{id}
     </update>
 
-    <delete id="deleteNodeById" parameterType="Integer">
-        delete from tb_node where id = #{id}
+    <delete id="deleteNodeByIds" parameterType="Integer[]">
+        delete from tb_node where id in
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
 
     <select id="selectNodeList" resultType="com.dkd.domain.Node">

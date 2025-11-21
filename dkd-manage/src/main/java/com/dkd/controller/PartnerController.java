@@ -67,13 +67,13 @@ public class PartnerController extends BaseController {
 
     /**
      * 删除
-     * @param id
+     * @param ids
      * @return
      */
     @PreAuthorize("@ss.hasPermi('manage:partner:remove')")
-    @DeleteMapping("/{id}")
-    public AjaxResult remove(@PathVariable Integer id){
-        return toAjax(partnerService.deletePartnerById(id));
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Integer[] ids){
+        return toAjax(partnerService.deletePartnerByIds(ids));
     }
 
     /**

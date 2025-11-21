@@ -73,12 +73,12 @@ public class PartnerServiceImpl extends ServiceImpl<PartnerMapper, Partner>
 
     /**
      * 根据id删除合作商
-     * @param id
+     * @param ids
      * @return
      */
     @Override
-    public int deletePartnerById(Integer id) {
-        return getBaseMapper().deletePartnerById(id);
+    public int deletePartnerByIds(Integer[] ids) {
+        return getBaseMapper().deletePartnerByIds(ids);
     }
 
 }

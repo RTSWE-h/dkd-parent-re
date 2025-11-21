@@ -51,8 +51,8 @@ public interface PartnerMapper extends BaseMapper<Partner> {
 
     /**
      * 根据ID删除合作商
-     * @param id 合作商ID
+     * @param ids 合作商ID
      * @return 影响行数
      */
-    int deletePartnerById(Integer id);
+    int deletePartnerByIds(Integer[] ids);
 }
