@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.VmTypeMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.VmType">
+        <id property="id" column="id" />
+        <result property="name" column="name" />
+        <result property="model" column="model" />
+        <result property="image" column="image" />
+        <result property="vmRow" column="vm_row" />
+        <result property="vmCol" column="vm_col" />
+        <result property="channelMaxCapacity" column="channel_max_capacity" />
+    </resultMap>
+
+
+    <sql id="Base_Column_List">
+        id,name,model,image,vm_row,vm_col,
+        channel_max_capacity
+    </sql>
+</mapper>
