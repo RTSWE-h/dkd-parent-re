@@ -2,8 +2,11 @@ package com.dkd.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.dkd.domain.Emp;
+import com.dkd.mapper.RegionMapper;
+import com.dkd.mapper.RoleMapper;
 import com.dkd.service.EmpService;
 import com.dkd.mapper.EmpMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,6 +19,11 @@ import java.util.List;
 @Service
 public class EmpServiceImpl extends ServiceImpl<EmpMapper, Emp>
     implements EmpService{
+    @Autowired
+    private RegionMapper regionMapper;
+
+    @Autowired
+    private RoleMapper roleMapper;
 
     /**
      * 查询员工列表
@@ -44,6 +52,11 @@ public class EmpServiceImpl extends ServiceImpl<EmpMapper, Emp>
      */
     @Override
     public int insertEmp(Emp emp) {
+        //添加区域名称
+        emp.setRegionName(regionMapper.selectRegionById(emp.getRegionId()).getRegionName());
+        //添加角色名称
+        emp.setRoleCode(roleMapper.selectRoleById(emp.getRoleId()).getRoleCode());
+        emp.setRoleName(roleMapper.selectRoleById(emp.getRoleId()).getRoleName());
         return getBaseMapper().insertEmp(emp);
     }
 

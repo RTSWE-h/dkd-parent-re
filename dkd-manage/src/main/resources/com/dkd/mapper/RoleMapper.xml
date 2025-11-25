@@ -17,21 +17,21 @@
     <insert id="insertRole" parameterType="com.dkd.domain.Role">
         insert into tb_role
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null and id !=''">id=#{id},</if>
+            <if test="roleId != null and roleId !=''">role_id=#{roleId},</if>
             <if test="roleCode != null and roleCode !=''">role_code= #{roleCode},</if>
             <if test="roleName != null and roleName !=''">role_name= #{roleName},</if>
         </trim>
         <trim prefix="value (" suffixOverrides="," suffix=")">
-            <if test="id != null and id !=''">#{id},</if>
+            <if test="roleId != null and roleId !=''">#{roleId},</if>
             <if test="roleCode != null and roleCode !=''">#{roleCode},</if>
             <if test="roleName != null and roleName !=''">#{roleName},</if>
         </trim>
     </insert>
 
-    <update id="updateRole" parameterType="Integer">
+    <update id="updateRole" parameterType="com.dkd.domain.VendingMachine">
         update tb_role
         <set>
-            <if test="id != null and id !=''">id= #{id},</if>
+            <if test="roleId != null and roleId !=''">role_id= #{roleId},</if>
             <if test="roleCode != null and roleCode !=''">role_code= #{roleCode},</if>
             <if test="roleName != null and roleName !=''">role_name= #{roleName},</if>
         </set>
@@ -39,9 +39,9 @@
     </update>
 
     <delete id="deleteRoleByIds" parameterType="Integer[]">
-        delete from tb_emp where id in
+        delete from tb_emp where role_id in
         <foreach collection="array" separator="," item="id" close=")" open="(">
-            #{id}
+            #{roleId}
         </foreach>
     </delete>
 
@@ -50,6 +50,6 @@
     </select>
 
     <select id="selectRoleById" resultType="com.dkd.domain.Role">
-        select <include refid="Base_Column_List"/> from tb_role where id = #{id}
+        select <include refid="Base_Column_List"/> from tb_role where role_id = #{id}
     </select>
 </mapper>

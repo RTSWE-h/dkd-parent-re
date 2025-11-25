@@ -78,7 +78,7 @@
         </trim>
     </insert>
 
-    <update id="updateVendingMachine" parameterType="Long">
+    <update id="updateVendingMachine" parameterType="com.dkd.domain.VendingMachine">
         update tb_vending_machine
         <set>
             <if test="id != null and id != ''">id = #{id},</if>
@@ -102,7 +102,7 @@
     </select>
 
     <select id="selectVendingMachineById" resultType="com.dkd.domain.VendingMachine">
-        select <include refid="Base_Column_List"/> from tb_vending_machine
+        select <include refid="Base_Column_List"/> from tb_vending_machine where id=#{id}
     </select>
 
 </mapper>
