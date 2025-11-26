@@ -90,7 +90,6 @@
             <if test="regionId != null "> and region_id = #{regionId}</if>
             <if test="partnerId != null "> and partner_id = #{partnerId}</if>
         </where>
-        group by n.id
     </select>
 
     <select id="selectNodeById" resultType="com.dkd.domain.Node">

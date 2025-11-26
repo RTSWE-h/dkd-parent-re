@@ -22,4 +22,61 @@
         id,channel_code,sku_id,vm_id,inner_code,max_capacity,
         current_capacity,last_supply_time,create_time,update_time
     </sql>
+    <insert id="insertChannel" parameterType="com.dkd.domain.Channel">
+        insert into tb_channel
+        <trim prefix="(" suffixOverrides="," suffix=")">
+            <if test="channelCode != null and channelCode != ''">channel_code,</if>
+            <if test="skuId != null and skuId != ''">sku_id,</if>
+            <if test="vmId != null and vmId != ''">vm_id,</if>
+            <if test="innerCode != null and innerCode != ''">inner_code,</if>
+            <if test="maxCapacity != null and maxCapacity != ''">max_capacity,</if>
+            <if test="currentCapacity != null and currentCapacity != ''">current_capacity,</if>
+            <if test="lastSupplyTime != null and lastSupplyTime != ''">last_supply_time,</if>
+            <if test="createTime != null and createTime != ''">create_time,</if>
+            <if test="updateTime != null and updateTime != ''">update_time,</if>
+        </trim>
+        <trim prefix="value (" suffix=")" suffixOverrides=",">
+            <if test="channelCode != null and channelCode != ''">#{channelCode},</if>
+            <if test="skuId != null and skuId != ''">#{skuId},</if>
+            <if test="vmId != null and vmId != ''">#{vmId},</if>
+            <if test="innerCode != null and innerCode != ''">#{innerCode},</if>
+            <if test="maxCapacity != null and maxCapacity != ''">#{maxCapacity},</if>
+            <if test="currentCapacity != null and currentCapacity != ''">#{currentCap}</if>
+            <if test="lastSupplyTime != null and lastSupplyTime != ''">#{lastSupplyTime},</if>
+            <if test="createTime != null and createTime != ''">#{createTime},</if>
+            <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateChannel" parameterType="com.dkd.domain.Channel">
+        update tb_channel
+        <set>
+            <if test="channelCode != null and channelCode != ''">channel_code = #{channelCode},</if>
+            <if test="skuId != null and skuId != ''">sku_id = #{skuId},</if>
+            <if test="vmId != null and vmId != ''">vm_id = #{vmId},</if>
+            <if test="innerCode != null and innerCode != ''">inner_code = #{innerCode},</if>
+            <if test="maxCapacity != null and maxCapacity != ''">maxCapacity = #{maxCapacity},</if>
+            <if test="currentCapacity != null and currentCapacity != ''">current_capacity = #{currentCapacity},</if>
+            <if test="lastSupplyTime != null and lastSupplyTime != ''">last_supply_time = #{lastSupplyTime},</if>
+            <if test="createTime != null and createTime != ''">create_time = #{createTime},</if>
+            <if test="updateTime != null and updateTime != ''">update_time = #{updateTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteChannelByIds" parameterType="Long[]">
+        delete from tb_channel where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectChannelList" resultType="com.dkd.domain.Channel">
+        select <include refid="Base_Column_List"/> from tb_channel
+    </select>
+
+    <select id="selectChannelById" resultType="com.dkd.domain.Channel">
+        select <include refid="Base_Column_List"/> from tb_channel where id = #{id}
+    </select>
+
 </mapper>

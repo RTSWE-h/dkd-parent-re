@@ -20,7 +20,7 @@
     </sql>
 
     <insert id="insertVmType" parameterType="com.dkd.domain.VmType" useGeneratedKeys="true" keyProperty="id">
-        insert into vm_type
+        insert into tb_vm_type
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="name != null and name != ''">name,</if>
             <if test="model != null and model != ''">model,</if>
@@ -40,7 +40,7 @@
     </insert>
 
     <update id="updateVmType" parameterType="com.dkd.domain.VmType">
-        update vm_type
+        update tb_vm_type
         <set>
             <if test="name != null and name != ''">name = #{name},</if>
             <if test="model != null and model != ''">model = #{model},</if>
@@ -52,23 +52,23 @@
         where id = #{id}
     </update>
 
-    <delete id="deleteVmTypeByIds" parameterType="Long[]">
-        delete from vm_type where id in
+    <delete id="deleteVmTypeByIds" parameterType="Integer[]">
+        delete from tb_vm_type where id in
         <foreach collection="array" open="(" close=")" item="id" separator=",">
             #{id}
         </foreach>
     </delete>
 
-    <select id="selectVmTypeList" parameterType="com.dkd.domain.VmType" resultType="com.dkd.domain.VmType">
-        select <include refid="Base_Column_List"/> from vm_type
+    <select id="selectVmTypeList" resultType="com.dkd.domain.VmType">
+        select <include refid="Base_Column_List"/> from tb_vm_type
         <where>
             <if test="name != null and name != ''">and name like concat('%', #{name}, '%')</if>
             <if test="model != null and model != ''">and model = #{model}</if>
         </where>
     </select>
 
-    <select id="selectVmTypeById" parameterType="Long" resultType="com.dkd.domain.VmType">
-        select <include refid="Base_Column_List"/> from vm_type where id = #{id}
+    <select id="selectVmTypeById" resultType="com.dkd.domain.VmType">
+        select <include refid="Base_Column_List"/> from tb_vm_type where id = #{id}
     </select>
 
 </mapper>
