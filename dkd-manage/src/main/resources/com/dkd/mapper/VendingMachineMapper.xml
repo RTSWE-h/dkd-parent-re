@@ -37,42 +37,42 @@
     <insert id="insertVendingMachine" parameterType="com.dkd.domain.VendingMachine">
         insert into tb_vending_machine
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null and id != ''">id,</if>
+            <if test="id != null">id,</if>
             <if test="innerCode != null and innerCode != ''">inner_code,</if>
-            <if test="channelMaxCapacity != null and channelMaxCapacity != ''">channel_max_capacity,</if>
-            <if test="nodeId != null and nodeId != ''">node_id,</if>
+            <if test="channelMaxCapacity != null">channel_max_capacity,</if>
+            <if test="nodeId != null">node_id,</if>
             <if test="addr != null and addr != ''">addr,</if>
             <if test="lastSupplyTime != null and lastSupplyTime != ''">last_supply_time,</if>
-            <if test="businessType != null and businessType != ''">business_type,</if>
-            <if test="regionId != null and regionId != ''">region_id,</if>
-            <if test="partnerId != null and partnerId != ''">partner_id,</if>
-            <if test="vmTypeId != null and vmTypeId != ''">vm_type_id,</if>
-            <if test="vmStatus != null and vmStatus != ''">vm_status,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="regionId != null">region_id,</if>
+            <if test="partnerId != null">partner_id,</if>
+            <if test="vmTypeId != null">vm_type_id,</if>
+            <if test="vmStatus != null">vm_status,</if>
             <if test="runningStatus != null and runningStatus != ''">running_status,</if>
-            <if test="longitudes != null and longitudes != ''">longitudes,</if>
-            <if test="latitude != null and latitude != ''">latitude,</if>
+            <if test="longitudes != null">longitudes,</if>
+            <if test="latitude != null">latitude,</if>
             <if test="clientId != null and clientId != ''">client_id,</if>
-            <if test="policyId != null and policyId != ''">policy_id,</if>
+            <if test="policyId != null">policy_id,</if>
             <if test="createTime != null and createTime != ''">create_time,</if>
             <if test="updateTime != null and updateTime != ''">update_time,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null and id != ''">#{id},</if>
+            <if test="id != null">#{id},</if>
             <if test="innerCode != null and innerCode != ''">#{innerCode},</if>
-            <if test="channelMaxCapacity != null and channelMaxCapacity != ''">#{channelMaxCapacity},</if>
-            <if test="nodeId != null and nodeId != ''">#{nodeId},</if>
+            <if test="channelMaxCapacity != null">#{channelMaxCapacity},</if>
+            <if test="nodeId != null">#{nodeId},</if>
             <if test="addr != null and addr != ''">#{addr},</if>
             <if test="lastSupplyTime != null and lastSupplyTime != ''">#{lastSupplyTime},</if>
-            <if test="businessType != null and businessType != ''">#{businessType},</if>
-            <if test="regionId != null and regionId != ''">#{regionId},</if>
-            <if test="partnerId != null and partnerId != ''">#{partnerId},</if>
-            <if test="vmTypeId != null and vmTypeId != ''">#{vmTypeId},</if>
-            <if test="vmStatus != null and vmStatus != ''">#{vmStatus},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="regionId != null">#{regionId},</if>
+            <if test="partnerId != null">#{partnerId},</if>
+            <if test="vmTypeId != null">#{vmTypeId},</if>
+            <if test="vmStatus != null">#{vmStatus},</if>
             <if test="runningStatus != null and runningStatus != ''">#{runningStatus},</if>
-            <if test="longitudes != null and longitudes != ''">#{longitudes}</if>
-            <if test="latitude != null and latitude != ''">#{latitude},</if>
+            <if test="longitudes != null">#{longitudes}</if>
+            <if test="latitude != null">#{latitude},</if>
             <if test="clientId != null and clientId != ''">#{clientId},</if>
-            <if test="policyId != null and policyId != ''">#{policyId},</if>
+            <if test="policyId != null">#{policyId},</if>
             <if test="createTime != null and createTime != ''">#{createTime},</if>
             <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
         </trim>
@@ -81,10 +81,10 @@
     <update id="updateVendingMachine" parameterType="com.dkd.domain.VendingMachine">
         update tb_vending_machine
         <set>
-            <if test="id != null and id != ''">id = #{id},</if>
+            <if test="id != null">id = #{id},</if>
             <if test="innerCode != null and innerCode != ''">inner_code = #{innerCode},</if>
-            <if test="channelMaxCapacity != null and channelMaxCapacity != ''">channel_max_capacity = #{channelMaxCapacity},</if>
-            <if test="nodeId != null and nodeId != ''">node_id = #{nodeId},</if>
+            <if test="channelMaxCapacity != null">channel_max_capacity = #{channelMaxCapacity},</if>
+            <if test="nodeId != null and">node_id = #{nodeId},</if>
             <if test="addr != null and addr != ''">addr =</if>
         </set>
         where id = #{id}

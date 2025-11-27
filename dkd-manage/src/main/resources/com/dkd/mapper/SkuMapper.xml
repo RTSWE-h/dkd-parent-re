@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.SkuMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.Sku">
+            <id property="skuId" column="sku_id" />
+            <result property="skuName" column="sku_name" />
+            <result property="skuImage" column="sku_image" />
+            <result property="brandName" column="brand_Name" />
+            <result property="unit" column="unit" />
+            <result property="price" column="price" />
+            <result property="classId" column="class_id" />
+            <result property="isDiscount" column="is_discount" />
+            <result property="createBy" column="create_by" />
+            <result property="createTime" column="create_time" />
+            <result property="updateBy" column="update_by" />
+            <result property="updateTime" column="update_time" />
+            <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        sku_id,sku_name,sku_image,brand_Name,unit,price,
+        class_id,is_discount,create_time,update_time
+    </sql>
+
+    <insert id="insertSku" parameterType="com.dkd.domain.Sku" useGeneratedKeys="true" keyProperty="skuId">
+        INSERT INTO tb_sku
+        <trim prefix="(" suffixOverrides="," suffix=")">
+            <if test="skuName != null and skuName != ''">sku_name,</if>
+            <if test="skuImage != null">sku_image,</if>
+            <if test="brandName != null and brandName != ''">brand_Name,</if>
+            <if test="unit != null and unit != ''">unit,</if>
+            <if test="price != null">price,</if>
+            <if test="classId != null">class_id,</if>
+            <if test="isDiscount != null">is_discount,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="VALUES (" suffixOverrides="," suffix=")">
+            <if test="skuName != null and skuName != ''">#{skuName},</if>
+            <if test="skuImage != null">#{skuImage},</if>
+            <if test="brandName != null and brandName != ''">#{brandName},</if>
+            <if test="unit != null and unit != ''">#{unit},</if>
+            <if test="price != null">#{price},</if>
+            <if test="classId != null">#{classId},</if>
+            <if test="isDiscount != null">#{isDiscount},</if>
+            <if test="createTime != null">create_time = NOW(),</if>
+            <if test="updateTime != null">update_time = NOW(),</if>
+        </trim>
+    </insert>
+
+    <update id="updateSku" parameterType="com.dkd.domain.Sku">
+        UPDATE tb_sku
+        <set>
+            <if test="skuName != null and skuName != ''">sku_name = #{skuName},</if>
+            <if test="skuImage != null">sku_image = #{skuImage},</if>
+            <if test="brandName != null and brandName != ''">brand_Name = #{brandName},</if>
+            <if test="unit != null and unit != ''">unit = #{unit},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="classId != null">class_id = #{classId},</if>
+            <if test="isDiscount != null">is_discount = #{isDiscount},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        WHERE sku_id = #{skuId}
+    </update>
+
+    <delete id="deleteSkuByIds" parameterType="Long[]">
+        DELETE FROM tb_sku WHERE sku_id IN
+        <foreach collection="array" item="skuId" open="(" separator="," close=")">
+            #{skuId}
+        </foreach>
+    </delete>
+
+    <select id="selectSkuList" resultType="com.dkd.domain.Sku">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM tb_sku
+        <where>
+            <if test="skuName != null and skuName != ''">AND sku_name LIKE CONCAT('%', #{skuName}, '%')</if>
+            <if test="brandName != null and brandName != ''">AND brand_Name LIKE CONCAT('%', #{brandName}, '%')</if>
+            <if test="classId != null">AND class_id = #{classId}</if>
+            <if test="isDiscount != null">AND is_discount = #{isDiscount}</if>
+        </where>
+    </select>
+
+    <select id="selectSkuById" resultType="com.dkd.domain.Sku">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM tb_sku
+        WHERE sku_id = #{skuId}
+    </select>
+
+</mapper>

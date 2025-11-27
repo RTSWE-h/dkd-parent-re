@@ -29,30 +29,30 @@
     <insert id="insertEmp" useGeneratedKeys="true" keyProperty="id" parameterType="com.dkd.domain.Emp">
     insert into tb_emp
     <trim prefix="(" suffix=")" suffixOverrides=",">
-        <if test="id != null and id != ''">id,</if>
+        <if test="id != null">id,</if>
         <if test="userName != null and userName != ''">user_name,</if>
-        <if test="regionId != null and regionId != ''">region_id,</if>
+        <if test="regionId != null">region_id,</if>
         <if test="regionName != null and regionName != ''">region_name,</if>
-        <if test="roleId != null and roleId != ''">role_id,</if>
+        <if test="roleId != null">role_id,</if>
         <if test="roleCode != null and roleCode != ''">role_code,</if>
         <if test="roleName != null and roleName != ''">role_name,</if>
         <if test="mobile != null and mobile != ''">mobile,</if>
         <if test="image != null and image != ''">image,</if>
-        <if test="status != null and status != ''">status,</if>
+        <if test="status != null">status,</if>
         <if test="createTime != null and createTime != ''">create_time,</if>
         <if test="updateTime != null and updateTime != ''">update_time,</if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
-        <if test="id != null and id != ''">#{id},</if>
+        <if test="id != null">#{id},</if>
         <if test="userName != null and userName != ''">#{userName},</if>
-        <if test="regionId != null and regionId != ''">#{regionId},</if>
+        <if test="regionId != null">#{regionId},</if>
         <if test="regionName != null and regionName != ''">#{regionName},</if>
-        <if test="roleId != null and roleId != ''">#{roleId},</if>
+        <if test="roleId != null">#{roleId},</if>
         <if test="roleCode != null and roleCode != ''">#{roleCode},</if>
         <if test="roleName != null and roleName != ''">#{roleName},</if>
         <if test="mobile != null and mobile != ''">#{mobile},</if>
         <if test="image != null and image != ''">#{image},</if>
-        <if test="status != null and status != ''">#{status},</if>
+        <if test="status != null">#{status},</if>
         <if test="createTime != null and createTime != ''">#{createTime},</if>
         <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
     </trim>

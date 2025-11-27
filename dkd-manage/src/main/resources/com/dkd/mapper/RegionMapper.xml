@@ -22,7 +22,7 @@
     <insert id="insertRegion" parameterType="com.dkd.domain.Region" keyProperty="id" useGeneratedKeys="true">
         insert into tb_region
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null and id != ''">id,</if>
+            <if test="id != null">id,</if>
             <if test="regionName != null and regionName != ''">region_name,</if>
             <if test="createTime != null and createTime != ''">create_time,</if>
             <if test="updateTime != null and updateTime != ''">update_time,</if>
@@ -31,7 +31,7 @@
             <if test="remark != null and remark != ''">remark,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null and id != ''">#{id},</if>
+            <if test="id != null">#{id},</if>
             <if test="regionName != null and regionName != ''">#{regionName},</if>
             <if test="createTime != null and createTime != ''">#{createTime},</if>
             <if test="updateTime != null and updateTime != ''">#{updateTime},</if>

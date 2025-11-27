@@ -1,0 +1,48 @@
+package com.dkd.service;
+
+import com.dkd.domain.Sku;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.List;
+
+/**
+* @author Admin
+* @description 针对表【tb_sku(商品表)】的数据库操作Service
+*/
+public interface SkuService extends IService<Sku> {
+
+    /**
+     * 查询商品列表
+     * @param sku
+     * @return
+     */
+    List<Sku> selectSkuList(Sku sku);
+
+    /**
+     * 根据id查询详情
+     * @param skuId
+     * @return
+     */
+    Sku selectSkuById(Long skuId);
+
+    /**
+     * 新增商品
+     * @param sku
+     * @return
+     */
+    int insertSku(Sku sku);
+
+    /**
+     * 修改商品
+     * @param sku
+     * @return
+     */
+    int updateSku(Sku sku);
+
+    /**
+     * 删除商品
+     * @param skuIds
+     * @return
+     */
+    int deleteSkuByIds(Long[] skuIds);
+}

@@ -2,6 +2,7 @@ package com.dkd.service;
 
 import com.dkd.domain.Channel;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.dkd.domain.vo.ChannelVo;
 
 import java.util.List;
 
@@ -20,11 +21,11 @@ public interface ChannelService extends IService<Channel> {
     List<Channel> selectChannelList(Channel channel);
 
     /**
-     * 根据ID查询售货机货道
-     * @param id
+     * 根据售货机编号查询售货机货道
+     * @param innerCode
      * @return
      */
-    Channel selectChannelById(Long id);
+    ChannelVo selectChannelByInnerCode(String innerCode);
 
     /**
      * 新增售货机货道
@@ -46,4 +47,6 @@ public interface ChannelService extends IService<Channel> {
      * @return
      */
     int deleteChannelByIds(Long[] ids);
+
+
 }

@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.dkd.mapper.NodeMapper">
 
-    <resultMap id="BaseResultMap" type="com.dkd.domain.Node">
+    <resultMap id="BaseResultMap" type="com.dkd.domain.vo.NodeVo">
         <id property="id"    column="id"    />
         <result property="nodeName"    column="node_name"    />
         <result property="address"    column="address"    />
@@ -16,6 +16,9 @@
         <result property="createBy"    column="create_by"    />
         <result property="updateBy"    column="update_by"    />
         <result property="remark"    column="remark"    />
+        <result property="vmCount" column="vm_count"/>
+        <association property="region" column="region_id" javaType="com.dkd.domain.Region"  select="com.dkd.mapper.RegionMapper.selectRegionById"/>
+        <association property="partner" column="partner_id" javaType="com.dkd.domain.Partner"  select="com.dkd.mapper.PartnerMapper.selectPartnerById"/>
     </resultMap>
 
     <sql id="Base_Column_List">
@@ -26,12 +29,12 @@
     <insert id="insertNode" parameterType="com.dkd.domain.Node">
         insert into tb_node
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null and id != ''">id,</if>
+            <if test="id != null">id,</if>
             <if test="nodeName != null and nodeName != ''">node_name,</if>
             <if test="address != null and address != ''">address,</if>
-            <if test="businessType != null and businessType != ''">business_type,</if>
-            <if test="regionId != null and regionId != ''">region_id,</if>
-            <if test="partnerId != null and partnerId != ''">partner_id,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="regionId != null">region_id,</if>
+            <if test="partnerId != null">partner_id,</if>
             <if test="createTime != null and createTime != ''">create_time,</if>
             <if test="updateTime != null and updateTime != ''">update_time,</if>
             <if test="createBy != null and createBy != ''">create_by,</if>
@@ -39,12 +42,12 @@
             <if test="remark != null and remark != ''">remark,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null and id != ''">#{id},</if>
+            <if test="id != null">#{id},</if>
             <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
             <if test="address != null and address != ''">#{address},</if>
-            <if test="businessType != null and businessType != ''">#{businessType},</if>
-            <if test="regionId != null and regionId != ''">#{regionId},</if>
-            <if test="partnerId != null and partnerId != ''">#{partnerId},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="regionId != null">#{regionId},</if>
+            <if test="partnerId != null">#{partnerId},</if>
             <if test="createTime != null and createTime != ''">#{createTime},</if>
             <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
             <if test="createBy != null and createBy != ''">#{createBy},</if>
@@ -58,9 +61,9 @@
         <set>
             <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
             <if test="address != null and address != ''">address = #{address},</if>
-            <if test="businessType != null and businessType != ''">business_type = #{businessType},</if>
-            <if test="regionId != null and regionId != ''">region_id = #{regionId},</if>
-            <if test="partnerId != null and partnerId != ''">partner_id = #{partnerId},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="regionId != null">region_id = #{regionId},</if>
+            <if test="partnerId != null">partner_id = #{partnerId},</if>
         </set>
         where id = #{id}
     </update>
@@ -73,7 +76,7 @@
     </delete>
 
     <select id="selectNodeList" resultType="com.dkd.domain.Node">
-        <include refid="Base_Column_List"/>
+         select <include refid="Base_Column_List"/> from tb_node
         <where>
             <if test="nodeName != null  and nodeName != ''"> and node_name like concat('%', #{nodeName}, '%')</if>
             <if test="regionId != null "> and region_id = #{regionId}</if>
@@ -81,15 +84,30 @@
         </where>
     </select>
 
-    <select id="selectNodeVoList" resultType="com.dkd.domain.vo.NodeVo">
-        select n.*,r.region_name,p.partner_name from tb_node n
-        left join tb_region r on n.region_id = r.id
-        left join tb_partner p on n.partner_id = p.id
+    <select id="selectNodeVoList" resultMap="BaseResultMap">
+        SELECT
+        n.id,
+        n.node_name,
+        n.address,
+        n.business_type,
+        n.region_id,
+        n.partner_id,
+        n.create_time,
+        n.update_time,
+        n.create_by,
+        n.update_by,
+        n.remark,
+        COUNT(vm.id) AS vm_count
+        FROM
+        tb_node n
+        LEFT JOIN
+        tb_vending_machine vm ON n.id = vm.node_id
         <where>
             <if test="nodeName != null  and nodeName != ''"> and node_name like concat('%', #{nodeName}, '%')</if>
             <if test="regionId != null "> and region_id = #{regionId}</if>
             <if test="partnerId != null "> and partner_id = #{partnerId}</if>
         </where>
+        GROUP BY n.id
     </select>
 
     <select id="selectNodeById" resultType="com.dkd.domain.Node">

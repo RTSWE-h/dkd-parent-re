@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.PolicyMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.Policy">
+            <id property="policyId" column="policy_id" />
+            <result property="policyName" column="policy_name" />
+            <result property="discount" column="discount" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        policy_id,policy_name,discount,create_time,update_time
+    </sql>
+    <insert id="insertPolicy" parameterType="com.dkd.domain.Policy">
+        INSERT INTO tb_policy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="policyId != null">policy_id,</if>
+            <if test="policyName != null and policyName != ''">policy_name,</if>
+            <if test="discount != null">discount,</if>
+            <if test="createTime != null and createTime != ''">create_time,</if>
+            <if test="updateTime != null and updateTime != ''">update_time,</if>
+        </trim>
+        <trim prefix="value (" suffix=")" suffixOverrides=",">
+            <if test="policyId != null">#{policyId},</if>
+            <if test="policyName != null and policyName != ''">#{policyName},</if>
+            <if test="discount != null">#{discount},</if>
+            <if test="createTime != null and createTime != ''">#{createTime},</if>
+            <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePolicy" parameterType="com.dkd.domain.Policy">
+        UPDATE tb_policy
+        <set>
+            <if test="policyName != null and policyName != ''">policy_name = #{policyName},</if>
+            <if test="discount != null">discount = #{discount},</if>
+            <if test="createTime != null and createTime != ''">create_time = #{createTime},</if>
+            <if test="updateTime != null and updateTime != ''">update_time = #{updateTime},</if>
+        </set>
+        WHERE policy_id = #{policyId}
+    </update>
+
+    <delete id="deletePolicyByIds" parameterType="Long[]">
+        DELETE FROM tb_policy
+        WHERE policy_id IN
+        <foreach item="policyId" collection="array" open="(" separator="," close=")">
+            #{policyId}
+        </foreach>
+    </delete>
+
+    <select id="selectPolicyList" resultType="com.dkd.domain.Policy">
+        select <include refid="Base_Column_List"/> from tb_policy
+    </select>
+
+    <select id="selectPolicyById" resultType="com.dkd.domain.Policy">
+        select <include refid="Base_Column_List"/> from tb_policy
+        where policy_id = #{policyId}
+    </select>
+
+</mapper>

@@ -17,12 +17,12 @@
     <insert id="insertRole" parameterType="com.dkd.domain.Role">
         insert into tb_role
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="roleId != null and roleId !=''">role_id=#{roleId},</if>
+            <if test="roleId != null">role_id=#{roleId},</if>
             <if test="roleCode != null and roleCode !=''">role_code= #{roleCode},</if>
             <if test="roleName != null and roleName !=''">role_name= #{roleName},</if>
         </trim>
         <trim prefix="value (" suffixOverrides="," suffix=")">
-            <if test="roleId != null and roleId !=''">#{roleId},</if>
+            <if test="roleId != null">#{roleId},</if>
             <if test="roleCode != null and roleCode !=''">#{roleCode},</if>
             <if test="roleName != null and roleName !=''">#{roleName},</if>
         </trim>
@@ -31,7 +31,7 @@
     <update id="updateRole" parameterType="com.dkd.domain.VendingMachine">
         update tb_role
         <set>
-            <if test="roleId != null and roleId !=''">role_id= #{roleId},</if>
+            <if test="roleId != null">role_id= #{roleId},</if>
             <if test="roleCode != null and roleCode !=''">role_code= #{roleCode},</if>
             <if test="roleName != null and roleName !=''">role_name= #{roleName},</if>
         </set>

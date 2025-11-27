@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.SkuClassMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.SkuClass">
+            <id property="classId" column="class_id" />
+            <result property="className" column="class_name" />
+            <result property="parentId" column="parent_id" />
+            <result property="createBy" column="create_by" />
+            <result property="createTime" column="create_time" />
+            <result property="updateBy" column="update_by" />
+            <result property="updateTime" column="update_time" />
+            <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        class_id,class_name,parent_id
+    </sql>
+
+    <insert id="insertSkuClass" parameterType="com.dkd.domain.SkuClass" useGeneratedKeys="true" keyProperty="classId">
+        INSERT INTO tb_sku_class
+        <trim prefix="（" suffixOverrides="，" suffix="）">
+            <if test="classId != null">class_id,</if>
+            <if test="className != null and className != ''">class_name,</if>
+            <if test="parentId != null">parent_id,</if>
+        </trim>
+        <trim prefix="value (" suffix=")" suffixOverrides=",">
+            <if test="classId != null">#{classId},</if>
+            <if test="className != null and className != ''">#{className},</if>
+            <if test="parentId != null">#{parentId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSkuClass" parameterType="com.dkd.domain.SkuClass">
+        UPDATE tb_sku_class
+        <set>
+            <if test="className != null and className != ''">class_name = #{className},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+        </set>
+        WHERE class_id = #{classId}
+    </update>
+
+    <delete id="deleteSkuClassByIds" parameterType="Integer[]">
+        DELETE FROM tb_sku_class WHERE class_id IN
+        <foreach collection="array" item="classId" open="(" separator="," close=")">
+            #{classId}
+        </foreach>
+    </delete>
+
+    <select id="selectSkuClassList" resultType="com.dkd.domain.SkuClass">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM tb_sku_class
+        <where>
+            <if test="className != null and className != ''">AND class_name LIKE CONCAT('%', #{className}, '%')</if>
+            <if test="parentId != null">AND parent_id = #{parentId}</if>
+        </where>
+    </select>
+
+    <select id="selectSkuClassById" resultType="com.dkd.domain.SkuClass">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM tb_sku_class
+        WHERE class_id = #{classId}
+    </select>
+
+</mapper>

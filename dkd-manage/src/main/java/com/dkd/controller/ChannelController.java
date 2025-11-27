@@ -33,9 +33,9 @@ public class ChannelController extends BaseController {
      * 根据ID查询频道详情
      */
     @PreAuthorize("@ss.hasPermi('manage:channel:query')")
-    @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable Long id) {
-        return success(channelService.selectChannelById(id));
+    @GetMapping(value = "/list/{innerCode}")
+    public AjaxResult getInfo(@PathVariable String innerCode) {
+        return success(channelService.selectChannelByInnerCode(innerCode));
     }
 
     /**

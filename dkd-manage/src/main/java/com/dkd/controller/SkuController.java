@@ -1,0 +1,72 @@
+package com.dkd.controller;
+
+import com.dkd.common.core.controller.BaseController;
+import com.dkd.common.core.domain.AjaxResult;
+import com.dkd.common.core.page.TableDataInfo;
+import com.dkd.domain.Sku;
+import com.dkd.service.SkuService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * 商品控制器
+ */
+@RestController
+@RequestMapping("/manage/sku")
+public class SkuController extends BaseController {
+
+    @Autowired
+    private SkuService skuService;
+
+    /**
+     * 查询商品列表
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:list')")
+    @GetMapping("/list")
+    public TableDataInfo list(Sku sku) {
+        startPage();
+        List<Sku> list = skuService.selectSkuList(sku);
+        return getDataTable(list);
+    }
+
+    /**
+     * 根据id查看详情
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:query')")
+    @GetMapping(value = "/{skuId}")
+    public AjaxResult getInfo(@PathVariable Long skuId) {
+        return success(skuService.selectSkuById(skuId));
+    }
+
+    /**
+     * 新增商品
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:add')")
+    @PostMapping
+    public AjaxResult add(@RequestBody Sku sku) {
+        sku.setCreateBy(getUsername());
+        return toAjax(skuService.insertSku(sku));
+    }
+
+    /**
+     * 修改商品
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:edit')")
+    @PutMapping
+    public AjaxResult edit(@RequestBody Sku sku) {
+        sku.setUpdateBy(getUsername());
+        return toAjax(skuService.updateSku(sku));
+    }
+
+    /**
+     * 删除商品
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:remove')")
+    @DeleteMapping("/{skuIds}")
+    public AjaxResult remove(@PathVariable Long[] skuIds) {
+        return toAjax(skuService.deleteSkuByIds(skuIds));
+    }
+}

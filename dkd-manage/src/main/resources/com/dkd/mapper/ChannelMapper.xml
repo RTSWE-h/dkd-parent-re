@@ -26,23 +26,23 @@
         insert into tb_channel
         <trim prefix="(" suffixOverrides="," suffix=")">
             <if test="channelCode != null and channelCode != ''">channel_code,</if>
-            <if test="skuId != null and skuId != ''">sku_id,</if>
-            <if test="vmId != null and vmId != ''">vm_id,</if>
+            <if test="skuId != null">sku_id,</if>
+            <if test="vmId != null">vm_id,</if>
             <if test="innerCode != null and innerCode != ''">inner_code,</if>
-            <if test="maxCapacity != null and maxCapacity != ''">max_capacity,</if>
-            <if test="currentCapacity != null and currentCapacity != ''">current_capacity,</if>
-            <if test="lastSupplyTime != null and lastSupplyTime != ''">last_supply_time,</if>
+            <if test="maxCapacity != null">max_capacity,</if>
+            <if test="currentCapacity != null">current_capacity,</if>
+            <if test="lastSupplyTime != null">last_supply_time,</if>
             <if test="createTime != null and createTime != ''">create_time,</if>
             <if test="updateTime != null and updateTime != ''">update_time,</if>
         </trim>
         <trim prefix="value (" suffix=")" suffixOverrides=",">
             <if test="channelCode != null and channelCode != ''">#{channelCode},</if>
-            <if test="skuId != null and skuId != ''">#{skuId},</if>
-            <if test="vmId != null and vmId != ''">#{vmId},</if>
+            <if test="skuId != null">#{skuId},</if>
+            <if test="vmId != null">#{vmId},</if>
             <if test="innerCode != null and innerCode != ''">#{innerCode},</if>
-            <if test="maxCapacity != null and maxCapacity != ''">#{maxCapacity},</if>
-            <if test="currentCapacity != null and currentCapacity != ''">#{currentCap}</if>
-            <if test="lastSupplyTime != null and lastSupplyTime != ''">#{lastSupplyTime},</if>
+            <if test="maxCapacity != null">#{maxCapacity},</if>
+            <if test="currentCapacity != null">#{currentCap}</if>
+            <if test="lastSupplyTime != null">#{lastSupplyTime},</if>
             <if test="createTime != null and createTime != ''">#{createTime},</if>
             <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
         </trim>
@@ -52,12 +52,12 @@
         update tb_channel
         <set>
             <if test="channelCode != null and channelCode != ''">channel_code = #{channelCode},</if>
-            <if test="skuId != null and skuId != ''">sku_id = #{skuId},</if>
-            <if test="vmId != null and vmId != ''">vm_id = #{vmId},</if>
+            <if test="skuId != null">sku_id = #{skuId},</if>
+            <if test="vmId != null">vm_id = #{vmId},</if>
             <if test="innerCode != null and innerCode != ''">inner_code = #{innerCode},</if>
-            <if test="maxCapacity != null and maxCapacity != ''">maxCapacity = #{maxCapacity},</if>
-            <if test="currentCapacity != null and currentCapacity != ''">current_capacity = #{currentCapacity},</if>
-            <if test="lastSupplyTime != null and lastSupplyTime != ''">last_supply_time = #{lastSupplyTime},</if>
+            <if test="maxCapacity != null">maxCapacity = #{maxCapacity},</if>
+            <if test="currentCapacity != null">current_capacity = #{currentCapacity},</if>
+            <if test="lastSupplyTime != null">last_supply_time = #{lastSupplyTime},</if>
             <if test="createTime != null and createTime != ''">create_time = #{createTime},</if>
             <if test="updateTime != null and updateTime != ''">update_time = #{updateTime},</if>
         </set>

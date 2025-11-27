@@ -9,12 +9,17 @@ import lombok.Data;
 public class NodeVo extends Node {
 
     /**
+     * 设备数量
+     */
+    private Integer vmCount;
+
+    /**
      * 区域名称
      */
-    private Region regionName;
+    private Region region;
     /**
      * 合作商名称
      */
-    private Partner partnerName;
+    private Partner partner;
 
 }

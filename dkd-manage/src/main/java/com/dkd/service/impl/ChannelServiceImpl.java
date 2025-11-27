@@ -2,6 +2,7 @@ package com.dkd.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.dkd.domain.Channel;
+import com.dkd.domain.vo.ChannelVo;
 import com.dkd.service.ChannelService;
 import com.dkd.mapper.ChannelMapper;
 import org.springframework.stereotype.Service;
@@ -29,12 +30,12 @@ public class ChannelServiceImpl extends ServiceImpl<ChannelMapper, Channel>
 
     /**
      * 根据ID获取售货机货道信息
-     * @param id
+     * @param innerCode
      * @return
      */
     @Override
-    public Channel selectChannelById(Long id) {
-        return getBaseMapper().selectChannelById(id);
+    public ChannelVo selectChannelByInnerCode(String innerCode) {
+        return null;
     }
 
     /**

@@ -28,11 +28,11 @@
     <insert id="insertPartner" parameterType="com.dkd.domain.Partner" useGeneratedKeys="true" keyProperty="id">
         insert into tb_partner
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null and id !=''">id,</if>
+            <if test="id != null">id,</if>
             <if test="partnerName != null and partnerName !=''">partner_name,</if>
             <if test="contactPerson != null and contactPerson !=''">contact_person,</if>
             <if test="contactPhone != null and contactPhone !=''">contact_phone,</if>
-            <if test="profitShare != null and profitShare !=''">profit_share,</if>
+            <if test="profitShare != null">profit_share,</if>
             <if test="account != null and account !=''">account,</if>
             <if test="password != null and password !=''">password,</if>
             <if test="createTime != null and createTime !=''">create_time,</if>
@@ -42,11 +42,11 @@
             <if test="remark != null and remark !=''">remark,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null and id !=''">#{id},</if>
+            <if test="id != null">#{id},</if>
             <if test="partnerName != null and partnerName !=''">#{partnerName},</if>
             <if test="contactPerson != null and contactPerson !=''">#{contactPerson},</if>
             <if test="contactPhone != null and contactPhone !=''">#{contactPhone},</if>
-            <if test="profitShare != null and profitShare !=''">#{profitShare},</if>
+            <if test="profitShare != null">#{profitShare},</if>
             <if test="account != null and account !=''">#{account},</if>
             <if test="password != null and password !=''">#{password},</if>
             <if test="createTime != null and createTime !=''">#{createTime},</if>
@@ -63,7 +63,7 @@
             <if test="partnerName != null and partnerName !=''">partner_name = #{partnerName},</if>
             <if test="contactPerson != null and contactPerson !=''">contact_person = #{contactPerson},</if>
             <if test="contactPhone != null and contactPhone !=''">contact_phone = #{contactPhone},</if>
-            <if test="profitShare != null and profitShare !=''">profit_share = #{profitShare},</if>
+            <if test="profitShare != null">profit_share = #{profitShare},</if>
             <if test="account != null and account !=''">account = #{account},</if>
             <if test="password != null and password !=''">password = #{password},</if>
         </set>
