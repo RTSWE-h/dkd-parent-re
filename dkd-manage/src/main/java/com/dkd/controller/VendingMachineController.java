@@ -41,7 +41,7 @@ public class VendingMachineController extends BaseController {
     @PreAuthorize("@ss.hasPermi('manage:vm:list')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id) {
-        return AjaxResult.success(vendingMachineService.selectVendingMachineById(id));
+        return success(vendingMachineService.selectVendingMachineById(id));
     }
 
     /**

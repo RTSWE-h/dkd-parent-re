@@ -38,8 +38,8 @@
         <set>
             <if test="policyName != null and policyName != ''">policy_name = #{policyName},</if>
             <if test="discount != null">discount = #{discount},</if>
-            <if test="createTime != null and createTime != ''">create_time = #{createTime},</if>
-            <if test="updateTime != null and updateTime != ''">update_time = #{updateTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
         </set>
         WHERE policy_id = #{policyId}
     </update>

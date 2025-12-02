@@ -2,6 +2,9 @@ package com.dkd.mapper;
 
 import com.dkd.domain.Channel;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.dkd.domain.vo.ChannelVo;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -47,6 +50,28 @@ public interface ChannelMapper extends BaseMapper<Channel> {
      * @return
      */
     int deleteChannelByIds(Long[] ids);
+
+    /**
+     *  根据售货机编号查询售货机货道
+     * @param innerCode
+     * @return
+     */
+    List<ChannelVo> selectChannelByInnerCode(String innerCode);
+
+    /**
+     * 根据售货机编号和货道编号查询售货机货道信息
+     * @return
+     */
+    @Select("select * from tb_channel where inner_code=#{innerCode} and channel_code=#{channelCode}")
+    Channel getChannelInfo(@Param("innerCode") String innerCode,@Param("channelCode") String channelCode);
+
+    /**
+     * 批量更新售货机货道信息
+     * @param channels
+     * @return
+     */
+    int updateChannelBatch(List<Channel> channels);
+
 }
 
 

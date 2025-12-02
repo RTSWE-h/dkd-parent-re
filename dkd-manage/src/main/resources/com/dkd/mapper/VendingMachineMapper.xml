@@ -99,6 +99,9 @@
 
     <select id="selectVendingMachineList" resultType="com.dkd.domain.VendingMachine">
         select <include refid="Base_Column_List"/> from tb_vending_machine
+        <where>
+            <if test="innerCode != null and innerCode != ''">and inner_code like concat('%',#{innerCode},'%')</if>
+        </where>
     </select>
 
     <select id="selectVendingMachineById" resultType="com.dkd.domain.VendingMachine">

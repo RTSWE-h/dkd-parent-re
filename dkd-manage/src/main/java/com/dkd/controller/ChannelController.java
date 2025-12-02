@@ -33,8 +33,19 @@ public class ChannelController extends BaseController {
      * 根据ID查询频道详情
      */
     @PreAuthorize("@ss.hasPermi('manage:channel:query')")
+    @GetMapping(value = "/id")
+    public AjaxResult getInfo(@PathVariable Long id) {
+        return success(channelService.selectChannelById(id));
+    }
+
+    /**
+     * 根据InnerCode查询频道详情
+     * @param innerCode
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('manage:channel:query')")
     @GetMapping(value = "/list/{innerCode}")
-    public AjaxResult getInfo(@PathVariable String innerCode) {
+    public AjaxResult getInfoInnerCode(@PathVariable String innerCode) {
         return success(channelService.selectChannelByInnerCode(innerCode));
     }
 
@@ -63,5 +74,10 @@ public class ChannelController extends BaseController {
     @DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(channelService.deleteChannelByIds(ids));
+    }
+
+    @PutMapping("/config")
+    public AjaxResult config(@RequestBody Channel channel) {
+        return toAjax(channelService.updateChannelBatch(channel));
     }
 }

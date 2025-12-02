@@ -21,7 +21,7 @@
 
     <insert id="insertSkuClass" parameterType="com.dkd.domain.SkuClass" useGeneratedKeys="true" keyProperty="classId">
         INSERT INTO tb_sku_class
-        <trim prefix="（" suffixOverrides="，" suffix="）">
+        <trim prefix="(" suffixOverrides="," suffix=")">
             <if test="classId != null">class_id,</if>
             <if test="className != null and className != ''">class_name,</if>
             <if test="parentId != null">parent_id,</if>

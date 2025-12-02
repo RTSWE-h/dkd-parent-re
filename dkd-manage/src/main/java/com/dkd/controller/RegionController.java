@@ -66,7 +66,7 @@ public class RegionController extends BaseController {
 
     /**
      * 删除区域
-     * @param id 区域ID
+     * @param ids 区域ID
      * @return 操作结果
      */
     @PreAuthorize("@ss.hasPermi('manage:region:remove')")

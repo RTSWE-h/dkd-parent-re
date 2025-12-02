@@ -25,7 +25,7 @@ public interface ChannelService extends IService<Channel> {
      * @param innerCode
      * @return
      */
-    ChannelVo selectChannelByInnerCode(String innerCode);
+    List<ChannelVo> selectChannelByInnerCode(String innerCode);
 
     /**
      * 新增售货机货道
@@ -48,5 +48,17 @@ public interface ChannelService extends IService<Channel> {
      */
     int deleteChannelByIds(Long[] ids);
 
+    /**
+     * 根据ID查询售货机货道
+     * @param id
+     * @return
+     */
+    Channel selectChannelById(Long id);
 
+    /**
+     * 批量更新售货机货道信息
+     * @param channel
+     * @return
+     */
+    int updateChannelBatch(Channel channel);
 }

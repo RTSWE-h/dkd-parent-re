@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.dkd.mapper.ChannelMapper">
 
-    <resultMap id="BaseResultMap" type="com.dkd.domain.Channel">
+    <resultMap id="BaseResultMap" type="com.dkd.domain.vo.ChannelVo">
         <id property="id" column="id" />
         <result property="channelCode" column="channel_code" />
         <result property="skuId" column="sku_id" />
@@ -15,6 +15,7 @@
         <result property="lastSupplyTime" column="last_supply_time" />
         <result property="createTime" column="create_time" />
         <result property="updateTime" column="update_time" />
+        <association property="sku" column="sku_id" javaType="com.dkd.domain.Sku" select="com.dkd.mapper.SkuMapper.selectSkuById"/>
     </resultMap>
 
 
@@ -58,11 +59,30 @@
             <if test="maxCapacity != null">maxCapacity = #{maxCapacity},</if>
             <if test="currentCapacity != null">current_capacity = #{currentCapacity},</if>
             <if test="lastSupplyTime != null">last_supply_time = #{lastSupplyTime},</if>
-            <if test="createTime != null and createTime != ''">create_time = #{createTime},</if>
-            <if test="updateTime != null and updateTime != ''">update_time = #{updateTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
         </set>
         where id = #{id}
     </update>
+
+       <update id="updateChannelBatch">
+       <foreach collection="channels" item="channel" separator=";">
+           UPDATE tb_channel
+           <set>
+               <if test="channel.channelCode != null and channel.channelCode != ''">channel_code = #{channel.channelCode},</if>
+               <if test="channel.skuId != null">sku_id = #{channel.skuId},</if>
+               <if test="channel.vmId != null">vm_id = #{channel.vmId},</if>
+               <if test="channel.innerCode != null and channel.innerCode != ''">inner_code = #{channel.innerCode},</if>
+               <if test="channel.maxCapacity != null">max_capacity = #{channel.maxCapacity},</if>
+               <if test="channel.currentCapacity != null">current_capacity = #{channel.currentCapacity},</if>
+               <if test="channel.lastSupplyTime != null">last_supply_time = #{channel.lastSupplyTime},</if>
+               <if test="channel.createTime != null">create_time = #{channel.createTime},</if>
+               <if test="channel.updateTime != null">update_time = #{channel.updateTime},</if>
+           </set>
+           WHERE id = #{channel.id}
+       </foreach>
+   </update>
+
 
     <delete id="deleteChannelByIds" parameterType="Long[]">
         delete from tb_channel where id in
@@ -72,11 +92,14 @@
     </delete>
 
     <select id="selectChannelList" resultType="com.dkd.domain.Channel">
-        select <include refid="Base_Column_List"/> from tb_channel
-    </select>
+        select <include refid="Base_Column_List"/> from tb_channel </select>
 
     <select id="selectChannelById" resultType="com.dkd.domain.Channel">
         select <include refid="Base_Column_List"/> from tb_channel where id = #{id}
+    </select>
+
+    <select id="selectChannelByInnerCode" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/> from tb_channel where inner_code = #{innerCode}
     </select>
 
 </mapper>

@@ -34,8 +34,8 @@ public class ChannelServiceImpl extends ServiceImpl<ChannelMapper, Channel>
      * @return
      */
     @Override
-    public ChannelVo selectChannelByInnerCode(String innerCode) {
-        return null;
+    public List<ChannelVo> selectChannelByInnerCode(String innerCode) {
+        return getBaseMapper().selectChannelByInnerCode(innerCode);
     }
 
     /**
@@ -66,6 +66,26 @@ public class ChannelServiceImpl extends ServiceImpl<ChannelMapper, Channel>
     @Override
     public int deleteChannelByIds(Long[] ids) {
         return getBaseMapper().deleteChannelByIds(ids);
+    }
+
+    /**
+     * 根据ID查询售货机货道信息
+     * @param id
+     * @return
+     */
+    @Override
+    public Channel selectChannelById(Long id) {
+        return getBaseMapper().selectChannelById(id);
+    }
+
+    /**
+     * 批量更新售货机货道信息
+     * @param channel
+     * @return
+     */
+    @Override
+    public int updateChannelBatch(Channel channel) {
+        return 0;
     }
 }
 
