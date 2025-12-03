@@ -2,6 +2,7 @@ package com.dkd.service;
 
 import com.dkd.domain.Channel;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.dkd.domain.dto.ChannelDto;
 import com.dkd.domain.vo.ChannelVo;
 
 import java.util.List;
@@ -57,8 +58,8 @@ public interface ChannelService extends IService<Channel> {
 
     /**
      * 批量更新售货机货道信息
-     * @param channel
+     * @param channelDto
      * @return
      */
-    int updateChannelBatch(Channel channel);
+    int updateChannelBatch(ChannelDto channelDto);
 }

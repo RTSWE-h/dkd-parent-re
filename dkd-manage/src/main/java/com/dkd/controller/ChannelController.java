@@ -4,6 +4,7 @@ import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.domain.Channel;
+import com.dkd.domain.dto.ChannelDto;
 import com.dkd.service.ChannelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -77,7 +78,7 @@ public class ChannelController extends BaseController {
     }
 
     @PutMapping("/config")
-    public AjaxResult config(@RequestBody Channel channel) {
-        return toAjax(channelService.updateChannelBatch(channel));
+    public AjaxResult config(@RequestBody ChannelDto channelDto) {
+        return toAjax(channelService.updateChannelBatch(channelDto));
     }
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dkd.mapper.JobMapper">
+
+    <resultMap id="BaseResultMap" type="com.dkd.domain.Job">
+            <id property="id" column="id" />
+            <result property="alert_value" column="alert_value" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,alert_value
+    </sql>
+</mapper>

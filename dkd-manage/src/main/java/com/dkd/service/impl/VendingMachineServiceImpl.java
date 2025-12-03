@@ -1,6 +1,7 @@
 package com.dkd.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dkd.common.utils.DateUtils;
 import com.dkd.domain.VendingMachine;
 import com.dkd.service.VendingMachineService;
 import com.dkd.mapper.VendingMachineMapper;
@@ -44,6 +45,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineMapper,
      */
     @Override
     public int insertVendingMachine(VendingMachine vendingMachine) {
+        vendingMachine.setCreateTime(DateUtils.getNowDate());
         return getBaseMapper().insertVendingMachine(vendingMachine);
     }
 
@@ -54,6 +56,7 @@ public class VendingMachineServiceImpl extends ServiceImpl<VendingMachineMapper,
      */
     @Override
     public int updateVendingMachine(VendingMachine vendingMachine) {
+        vendingMachine.setUpdateTime(DateUtils.getNowDate());
         return getBaseMapper().updateVendingMachine(vendingMachine);
     }
 

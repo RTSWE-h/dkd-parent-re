@@ -68,7 +68,7 @@ public interface ChannelMapper extends BaseMapper<Channel> {
     /**
      * 批量更新售货机货道信息
      * @param channels
-     * @return
+     * @return 影响行数
      */
     int updateChannelBatch(List<Channel> channels);
 

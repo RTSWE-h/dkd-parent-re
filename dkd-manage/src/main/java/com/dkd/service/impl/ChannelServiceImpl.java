@@ -1,13 +1,16 @@
 package com.dkd.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dkd.common.utils.DateUtils;
 import com.dkd.domain.Channel;
+import com.dkd.domain.dto.ChannelDto;
 import com.dkd.domain.vo.ChannelVo;
 import com.dkd.service.ChannelService;
 import com.dkd.mapper.ChannelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
 * @author Admin
@@ -80,12 +83,22 @@ public class ChannelServiceImpl extends ServiceImpl<ChannelMapper, Channel>
 
     /**
      * 批量更新售货机货道信息
-     * @param channel
+     * @param channelDto
      * @return
      */
     @Override
-    public int updateChannelBatch(Channel channel) {
-        return 0;
+    public int updateChannelBatch(ChannelDto channelDto) {
+        //1.将DTO转化为po
+        List<Channel> channelList = channelDto.getChannelList().stream().map(dto -> {
+            Channel channel = getBaseMapper().getChannelInfo(channelDto.getInnerCode(), dto.getChannelCode());
+            if (channel != null){
+                channel.setSkuId(dto.getSkuId());
+                channel.setUpdateTime(DateUtils.getNowDate());
+            }
+            return channel;
+        }).collect(Collectors.toList());
+
+        return getBaseMapper().updateChannelBatch(channelList);
     }
 }
 

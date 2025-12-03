@@ -38,7 +38,7 @@ public class VendingMachineController extends BaseController {
     /**
      * 获取售货机设备详细信息
      */
-    @PreAuthorize("@ss.hasPermi('manage:vm:list')")
+    @PreAuthorize("@ss.hasPermi('manage:vm:query')")
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id) {
         return success(vendingMachineService.selectVendingMachineById(id));
