@@ -47,4 +47,11 @@ public interface EmpService extends IService<Emp> {
      */
     int deleteEmpByIds(Integer[] ids);
 
+    /**
+     * 根据设备编号查询员工信息
+     *
+     * @param innerCode
+     * @return
+     */
+    Emp operationList(String innerCode);
 }

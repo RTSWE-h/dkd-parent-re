@@ -5,12 +5,55 @@
 <mapper namespace="com.dkd.mapper.TaskTypeMapper">
 
     <resultMap id="BaseResultMap" type="com.dkd.domain.TaskType">
-            <id property="type_id" column="type_id" />
-            <result property="type_name" column="type_name" />
-            <result property="type" column="type" />
+        <id property="typeId" column="type_id"/>
+        <result property="typeName" column="type_name"/>
+        <result property="type" column="type"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         type_id,type_name,type
     </sql>
+
+    <insert id="insertTaskType" parameterType="com.dkd.domain.TaskType" keyProperty="typeId" useGeneratedKeys="true">
+        insert into tb_task_type
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="typeName != null and typeName != ''">type_name,</if>
+            <if test="type != null">type,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="typeName != null and typeName != ''">#{typeName},</if>
+            <if test="type != null">#{type},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTaskType" parameterType="com.dkd.domain.TaskType">
+        update tb_task_type
+        <set>
+            <if test="typeName != null and typeName != ''">type_name=#{typeName},</if>
+            <if test="type != null">type=#{type},</if>
+        </set>
+        where type_id=#{typeId}
+    </update>
+
+    <delete id="deleteTaskTypeByIds" parameterType="Integer[]">
+        delete from tb_task_type where type_id in
+        <foreach collection="array" item="typeId" open="(" close=")" separator=",">
+            #{typeId}
+        </foreach>
+    </delete>
+
+    <select id="selectTaskTypeList" resultType="com.dkd.domain.TaskType">
+        select <include refid="Base_Column_List"/> from tb_task_type
+        <where>
+            <if test="typeName != null and typeName != ''">and type_name like concat('%', #{typeName}, '%')</if>
+            <if test="type != null">and type = #{type}</if>
+        </where>
+    </select>
+
+    <select id="selectTaskTypeById" resultType="com.dkd.domain.TaskType">
+        select <include refid="Base_Column_List"/> from tb_task_type where type_id=#{typeId}
+    </select>
+
 </mapper>

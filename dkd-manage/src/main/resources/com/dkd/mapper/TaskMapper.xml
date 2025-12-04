@@ -4,26 +4,110 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.dkd.mapper.TaskMapper">
 
-    <resultMap id="BaseResultMap" type="com.dkd.domain.Task">
-            <id property="task_id" column="task_id" />
-            <result property="task_code" column="task_code" />
-            <result property="task_status" column="task_status" />
-            <result property="create_type" column="create_type" />
-            <result property="inner_code" column="inner_code" />
-            <result property="user_id" column="user_id" />
-            <result property="user_name" column="user_name" />
-            <result property="region_id" column="region_id" />
-            <result property="desc" column="desc" />
-            <result property="product_type_id" column="product_type_id" />
-            <result property="assignor_id" column="assignor_id" />
-            <result property="addr" column="addr" />
-            <result property="create_time" column="create_time" />
-            <result property="update_time" column="update_time" />
+    <resultMap id="BaseResultMap" type="com.dkd.domain.vo.TaskVo">
+        <id property="taskId" column="task_id"/>
+        <result property="taskCode" column="task_code"/>
+        <result property="taskStatus" column="task_status"/>
+        <result property="createType" column="create_type"/>
+        <result property="innerCode" column="inner_code"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="regionId" column="region_id"/>
+        <result property="desc" column="desc"/>
+        <result property="productTypeId" column="product_type_id"/>
+        <result property="assignorId" column="assignor_id"/>
+        <result property="addr" column="addr"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="taskType" column="product_type_id" javaType="com.dkd.domain.TaskType" select="com.dkd.mapper.TaskTypeMapper.selectTaskTypeById"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        task_id,task_code,task_status,create_type,inner_code,user_id,
-        user_name,region_id,desc,product_type_id,assignor_id,
-        addr,create_time,update_time
+        task_id,task_code,task_status,create_type,inner_code,user_id,user_name,
+        region_id,`desc`,product_type_id,assignor_id,addr,create_time,update_time
     </sql>
+
+    <insert id="insertTask" parameterType="com.dkd.domain.Task" keyProperty="taskId" useGeneratedKeys="true">
+        insert into tb_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="taskCode != null and taskCode != ''">task_code,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="createType != null">create_type,</if>
+            <if test="innerCode != null and innerCode != ''">inner_code,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="regionId != null">region_id,</if>
+            <if test="desc != null and desc != ''">`desc`,</if>
+            <if test="productTypeId != null">product_type_id,</if>
+            <if test="assignorId != null">assignor_id,</if>
+            <if test="addr != null and addr != ''">addr,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="taskCode != null and taskCode != ''">#{taskCode},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="createType != null">#{createType},</if>
+            <if test="innerCode != null and innerCode != ''">#{innerCode},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="regionId != null">#{regionId},</if>
+            <if test="desc != null and desc != ''">#{desc},</if>
+            <if test="productTypeId != null">#{productTypeId},</if>
+            <if test="assignorId != null">#{assignorId},</if>
+            <if test="addr != null and addr != ''">#{addr},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTask" parameterType="com.dkd.domain.Task">
+        update tb_task
+        <set>
+            <if test="taskCode != null and taskCode != ''">task_code=#{taskCode},</if>
+            <if test="taskStatus != null">task_status=#{taskStatus},</if>
+            <if test="createType != null">create_type=#{createType},</if>
+            <if test="innerCode != null and innerCode != ''">inner_code=#{innerCode},</if>
+            <if test="userId != null">user_id=#{userId},</if>
+            <if test="userName != null and userName != ''">user_name=#{userName},</if>
+            <if test="regionId != null">region_id=#{regionId},</if>
+            <if test="desc != null and desc != ''">`desc`=#{desc},</if>
+            <if test="productTypeId != null">product_type_id=#{productTypeId},</if>
+            <if test="assignorId != null">assignor_id=#{assignorId},</if>
+            <if test="addr != null and addr != ''">addr=#{addr},</if>
+            <if test="createTime != null">create_time=#{createTime},</if>
+            <if test="updateTime != null">update_time=#{updateTime},</if>
+        </set>
+        where task_id=#{taskId}
+    </update>
+
+    <delete id="deleteTaskByIds" parameterType="Long[]">
+        delete from tb_task where task_id in
+        <foreach collection="array" item="taskId" open="(" close=")" separator=",">
+            #{taskId}
+        </foreach>
+    </delete>
+
+    <select id="selectTaskVoList" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/> from tb_task
+        <where>
+            <if test="taskCode != null and taskCode != ''">and task_code like concat('%', #{taskCode}, '%')</if>
+            <if test="taskStatus != null">and task_status = #{taskStatus}</if>
+            <if test="innerCode != null and innerCode != ''">and inner_code = #{innerCode}</if>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="params.isRepair != null and params.isRepair == 'true'">
+                product_type_id in (1,3,4)
+            </if>
+            <if test="params.isRepair != null and params.isRepair == 'false'">
+                product_type_id in (2)
+            </if>
+        </where>
+    </select>
+
+    <select id="selectTaskById" resultType="com.dkd.domain.Task">
+        select <include refid="Base_Column_List"/> from tb_task where task_id=#{taskId}
+    </select>
+
 </mapper>

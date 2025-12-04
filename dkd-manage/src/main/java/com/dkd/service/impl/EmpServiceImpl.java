@@ -1,6 +1,7 @@
 package com.dkd.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dkd.common.utils.DateUtils;
 import com.dkd.domain.Emp;
 import com.dkd.mapper.RegionMapper;
 import com.dkd.mapper.RoleMapper;
@@ -57,6 +58,7 @@ public class EmpServiceImpl extends ServiceImpl<EmpMapper, Emp>
         //添加角色名称
         emp.setRoleCode(roleMapper.selectRoleById(emp.getRoleId()).getRoleCode());
         emp.setRoleName(roleMapper.selectRoleById(emp.getRoleId()).getRoleName());
+        emp.setCreateTime(DateUtils.getNowDate());
         return getBaseMapper().insertEmp(emp);
     }
 
@@ -67,6 +69,7 @@ public class EmpServiceImpl extends ServiceImpl<EmpMapper, Emp>
      */
     @Override
     public int updateEmp(Emp emp) {
+        emp.setUpdateTime(DateUtils.getNowDate());
         return getBaseMapper().updateEmp(emp);
     }
 
@@ -78,6 +81,16 @@ public class EmpServiceImpl extends ServiceImpl<EmpMapper, Emp>
     @Override
     public int deleteEmpByIds(Integer[] ids) {
         return getBaseMapper().deleteEmpByIds(ids);
+    }
+
+    /**
+     * 根据设备编号查询员工信息
+     * @param innerCode
+     * @return
+     */
+    @Override
+    public Emp operationList(String innerCode) {
+        return getBaseMapper().operationList(innerCode);
     }
 }
 

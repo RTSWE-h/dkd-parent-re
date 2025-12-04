@@ -4,6 +4,7 @@ import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.domain.Task;
+import com.dkd.domain.vo.TaskVo;
 import com.dkd.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,8 +27,8 @@ public class TaskController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo list(Task task){
         startPage();
-        List<Task> list = taskService.selectTaskList(task);
-        return getDataTable(list);
+        List<TaskVo> voList = taskService.selectTaskVoList(task);
+        return getDataTable(voList);
     }
 
     /**
@@ -73,4 +74,6 @@ public class TaskController extends BaseController {
     public AjaxResult remove(@PathVariable Long[] taskIds){
         return toAjax(taskService.deleteTaskByIds(taskIds));
     }
+
+
 }

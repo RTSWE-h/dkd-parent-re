@@ -64,4 +64,9 @@ public class EmpController extends BaseController {
     public AjaxResult remove(@PathVariable Integer[] ids) {
         return toAjax(empService.deleteEmpByIds(ids));
     }
+
+    @GetMapping("/operationList/{innerCode}")
+    public AjaxResult operationList(@PathVariable String innerCode) {
+        return success(empService.operationList(innerCode));
+    }
 }

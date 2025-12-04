@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("manage/task/details")
+@RequestMapping("manage/taskDetails")
 public class TaskDetailsController extends BaseController {
     @Autowired
     private TaskDetailsService taskDetailsService;
@@ -22,7 +22,7 @@ public class TaskDetailsController extends BaseController {
      * @param taskDetails 查询条件
      * @return 工单详情列表数据
      */
-    @PreAuthorize("@ss.hasPermi('manage:task:details:list')")
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:list')")
     @GetMapping("/list")
     public TableDataInfo list(TaskDetails taskDetails){
         startPage();
@@ -35,7 +35,7 @@ public class TaskDetailsController extends BaseController {
      * @param detailsId 工单详情项ID
      * @return 工单详情项详情
      */
-    @PreAuthorize("@ss.hasPermi('manage:task:details:query')")
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:query')")
     @GetMapping("/{detailsId}")
     public AjaxResult getInfo(@PathVariable Long detailsId){
         return success(taskDetailsService.selectTaskDetailsById(detailsId));
@@ -46,7 +46,7 @@ public class TaskDetailsController extends BaseController {
      * @param taskDetails 工单详情项信息
      * @return 操作结果
      */
-    @PreAuthorize("@ss.hasPermi('manage:task:details:add')")
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:add')")
     @PostMapping
     public AjaxResult add(@RequestBody TaskDetails taskDetails){
         return toAjax(taskDetailsService.insertTaskDetails(taskDetails));
@@ -57,7 +57,7 @@ public class TaskDetailsController extends BaseController {
      * @param taskDetails 工单详情项信息
      * @return 操作结果
      */
-    @PreAuthorize("@ss.hasPermi('manage:task:details:edit')")
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:edit')")
     @PutMapping
     public AjaxResult edit(@RequestBody TaskDetails taskDetails){
         return toAjax(taskDetailsService.updateTaskDetails(taskDetails));
@@ -68,7 +68,7 @@ public class TaskDetailsController extends BaseController {
      * @param detailsIds 工单详情项ID数组
      * @return 操作结果
      */
-    @PreAuthorize("@ss.hasPermi('manage:task:details:remove')")
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:remove')")
     @DeleteMapping("/{detailsIds}")
     public AjaxResult remove(@PathVariable Long[] detailsIds){
         return toAjax(taskDetailsService.deleteTaskDetailsByIds(detailsIds));

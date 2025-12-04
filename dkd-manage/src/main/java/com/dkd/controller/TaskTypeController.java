@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("manage/task/type")
+@RequestMapping("manage/taskType")
 public class TaskTypeController extends BaseController {
     @Autowired
     private TaskTypeService taskTypeService;

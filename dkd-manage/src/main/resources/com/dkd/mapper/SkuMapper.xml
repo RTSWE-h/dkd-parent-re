@@ -13,11 +13,8 @@
             <result property="price" column="price" />
             <result property="classId" column="class_id" />
             <result property="isDiscount" column="is_discount" />
-            <result property="createBy" column="create_by" />
             <result property="createTime" column="create_time" />
-            <result property="updateBy" column="update_by" />
             <result property="updateTime" column="update_time" />
-            <result property="remark" column="remark" />
     </resultMap>
 
     <sql id="Base_Column_List">

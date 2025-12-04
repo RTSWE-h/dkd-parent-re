@@ -5,11 +5,50 @@
 <mapper namespace="com.dkd.mapper.JobMapper">
 
     <resultMap id="BaseResultMap" type="com.dkd.domain.Job">
-            <id property="id" column="id" />
-            <result property="alert_value" column="alert_value" />
+        <id property="id" column="id"/>
+        <result property="alertValue" column="alert_value"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         id,alert_value
     </sql>
+
+    <insert id="insertJob" parameterType="com.dkd.domain.Job" keyProperty="id" useGeneratedKeys="true">
+        insert into tb_job
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="alertValue != null and alertValue != ''">alert_value,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="alertValue != null and alertValue != ''">#{alertValue},</if>
+        </trim>
+    </insert>
+
+    <update id="updateJob" parameterType="com.dkd.domain.Job">
+        update tb_job
+        <set>
+            <if test="alertValue != null and alertValue != ''">alert_value=#{alertValue},</if>
+        </set>
+        where id=#{id}
+    </update>
+
+    <delete id="deleteJobByIds" parameterType="Integer[]">
+        delete from tb_job where id in
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectJobList" resultType="com.dkd.domain.Job">
+        select <include refid="Base_Column_List"/> from tb_job
+        <where>
+            <if test="alertValue != null and alertValue != ''">and alert_value like concat('%', #{alertValue}, '%')</if>
+        </where>
+    </select>
+
+    <select id="selectJobById" resultType="com.dkd.domain.Job">
+        select <include refid="Base_Column_List"/> from tb_job where id=#{id}
+    </select>
+
 </mapper>
