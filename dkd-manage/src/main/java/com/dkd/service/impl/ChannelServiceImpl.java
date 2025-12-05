@@ -100,6 +100,11 @@ public class ChannelServiceImpl extends ServiceImpl<ChannelMapper, Channel>
 
         return getBaseMapper().updateChannelBatch(channelList);
     }
+
+    @Override
+    public int insertChannelBatch(List<Channel> channels) {
+        return getBaseMapper().insertChannelBatch(channels);
+    }
 }
 
 

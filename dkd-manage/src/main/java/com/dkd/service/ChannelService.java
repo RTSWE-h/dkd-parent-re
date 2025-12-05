@@ -62,4 +62,11 @@ public interface ChannelService extends IService<Channel> {
      * @return
      */
     int updateChannelBatch(ChannelDto channelDto);
+
+    /**
+     * 批量新增售货机货道信息
+     * @param channels
+     * @return
+     */
+    int insertChannelBatch(List<Channel> channels);
 }

@@ -23,6 +23,7 @@
         id,channel_code,sku_id,vm_id,inner_code,max_capacity,
         current_capacity,last_supply_time,create_time,update_time
     </sql>
+
     <insert id="insertChannel" parameterType="com.dkd.domain.Channel">
         insert into tb_channel
         <trim prefix="(" suffixOverrides="," suffix=")">
@@ -44,10 +45,31 @@
             <if test="maxCapacity != null">#{maxCapacity},</if>
             <if test="currentCapacity != null">#{currentCap}</if>
             <if test="lastSupplyTime != null">#{lastSupplyTime},</if>
-            <if test="createTime != null and createTime != ''">#{createTime},</if>
-            <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
         </trim>
     </insert>
+
+    <insert id="insertChannelBatch" parameterType="java.util.List">
+        INSERT INTO tb_channel (
+            channel_code, sku_id, vm_id, inner_code, max_capacity,
+            current_capacity, last_supply_time, create_time, update_time
+        ) VALUES
+        <foreach collection="list" item="channel" separator=",">
+            (
+                #{channel.channelCode},
+                #{channel.skuId},
+                #{channel.vmId},
+                #{channel.innerCode},
+                #{channel.maxCapacity},
+                #{channel.currentCapacity},
+                #{channel.lastSupplyTime},
+                #{channel.createTime},
+                #{channel.updateTime}
+            )
+        </foreach>
+    </insert>
+
 
     <update id="updateChannel" parameterType="com.dkd.domain.Channel">
         update tb_channel
