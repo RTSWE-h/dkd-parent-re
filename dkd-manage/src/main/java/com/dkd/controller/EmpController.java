@@ -1,10 +1,13 @@
 package com.dkd.controller;
 
+import com.dkd.common.constant.DkdContants;
 import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.domain.Emp;
+import com.dkd.domain.VendingMachine;
 import com.dkd.service.EmpService;
+import com.dkd.service.VendingMachineService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +20,9 @@ public class EmpController extends BaseController {
 
     @Autowired
     private EmpService empService;
+
+    @Autowired
+    private VendingMachineService vendingMachineService;
 
     /**
      * 查询员工列表
@@ -65,8 +71,35 @@ public class EmpController extends BaseController {
         return toAjax(empService.deleteEmpByIds(ids));
     }
 
+    @PreAuthorize("@ss.hasPermi('manage:emp:list')")
     @GetMapping("/operationList/{innerCode}")
     public AjaxResult operationList(@PathVariable String innerCode) {
-        return success(empService.operationList(innerCode));
+        VendingMachine vendingMachine = vendingMachineService.selectVendingMachineByInnerCode(innerCode);
+
+        if (vendingMachine == null) {
+            return error("设备不存在");
+        }
+
+        Emp emp = new Emp();
+        emp.setRegionId(vendingMachine.getRegionId());
+        emp.setRoleCode(DkdContants.ROLE_CODE_BUSINESS);
+        emp.setStatus(DkdContants.EMP_STATUS_NORMAL);
+        return success(empService.selectEmpList(emp));
+    }
+
+    @PreAuthorize("@ss.hasPermi('manage:emp:list')")
+    @GetMapping("/businessList/{innerCode}")
+    public AjaxResult businessList(@PathVariable String innerCode) {
+        VendingMachine vendingMachine = vendingMachineService.selectVendingMachineByInnerCode(innerCode);
+
+        if (vendingMachine == null) {
+            return error("设备不存在");
+        }
+
+        Emp emp = new Emp();
+        emp.setRegionId(vendingMachine.getRegionId()); //通过区域id查询这个区域的负责人
+        emp.setRoleCode(DkdContants.ROLE_CODE_BUSINESS);
+        emp.setStatus(DkdContants.EMP_STATUS_NORMAL);
+        return success(empService.selectEmpList(emp));
     }
 }

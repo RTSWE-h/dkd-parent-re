@@ -34,7 +34,7 @@
         create_time,update_time
     </sql>
 
-    <insert id="insertVendingMachine" parameterType="com.dkd.domain.VendingMachine">
+    <insert id="insertVendingMachine" parameterType="com.dkd.domain.VendingMachine" useGeneratedKeys="true" keyProperty="id">
         insert into tb_vending_machine
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
@@ -84,8 +84,8 @@
             <if test="id != null">id = #{id},</if>
             <if test="innerCode != null and innerCode != ''">inner_code = #{innerCode},</if>
             <if test="channelMaxCapacity != null">channel_max_capacity = #{channelMaxCapacity},</if>
-            <if test="nodeId != null and">node_id = #{nodeId},</if>
-            <if test="addr != null and addr != ''">addr =</if>
+            <if test="nodeId != null">node_id = #{nodeId},</if>
+            <if test="addr != null and addr != ''">addr = #{addr},</if>
         </set>
         where id = #{id}
     </update>
@@ -106,6 +106,10 @@
 
     <select id="selectVendingMachineById" resultType="com.dkd.domain.VendingMachine">
         select <include refid="Base_Column_List"/> from tb_vending_machine where id=#{id}
+    </select>
+
+    <select id="selectVendingMachineByInnerCode" resultType="com.dkd.domain.VendingMachine">
+        select <include refid="Base_Column_List"/> from tb_vending_machine where inner_code= #{innerCode}
     </select>
 
 </mapper>

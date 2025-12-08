@@ -47,6 +47,13 @@ public interface VendingMachineMapper extends BaseMapper<VendingMachine> {
      * @return
      */
     int deleteVendingMachineByIds(Long[] ids);
+
+    /**
+     * 根据内部编号查询售货机
+     * @param innerCode
+     * @return
+     */
+    VendingMachine selectVendingMachineByInnerCode(String innerCode);
 }
 
 

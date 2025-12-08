@@ -100,10 +100,5 @@
         select <include refid="Base_Column_List"/> from tb_emp where id = #{id}
     </select>
 
-    <select id="operationList" resultType="com.dkd.domain.Emp">
-        select <include refid="Base_Column_List"/> from tb_emp
-        left join tb_task t on t.user_id=tb_emp.id
-        where inner_code=#{innerCode}
-    </select>
 
 </mapper>

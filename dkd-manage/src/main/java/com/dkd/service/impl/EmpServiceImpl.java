@@ -83,15 +83,6 @@ public class EmpServiceImpl extends ServiceImpl<EmpMapper, Emp>
         return getBaseMapper().deleteEmpByIds(ids);
     }
 
-    /**
-     * 根据设备编号查询员工信息
-     * @param innerCode
-     * @return
-     */
-    @Override
-    public Emp operationList(String innerCode) {
-        return getBaseMapper().operationList(innerCode);
-    }
 }
 
 

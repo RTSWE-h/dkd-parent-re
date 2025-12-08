@@ -48,4 +48,5 @@ public interface TaskService extends IService<Task> {
      */
     int deleteTaskByIds(Long[] taskIds);
 
+    int cancelTask(Task task);
 }

@@ -45,25 +45,25 @@ public class DkdContants {
     /**
      * 售货机状态：未投放
      */
-    public static final Long VM_STATUS_NODEPLOY = 0l;
+    public static final Integer VM_STATUS_NODEPLOY = 0;
     /**
      * 售货机状态：运营
      */
-    public static final Long VM_STATUS_RUNNING = 1l;
+    public static final Integer VM_STATUS_RUNNING = 1;
     /**
      * 售货机状态：撤机
      */
-    public static final Long VM_STATUS_REVOKE = 3l;
+    public static final Integer VM_STATUS_REVOKE = 3;
 
     /**
      * 员工启用
      */
-    public static final Boolean EMP_STATUS_NORMAL = true;
+    public static final Integer EMP_STATUS_NORMAL = 1;
 
     /**
      * 员工禁用
      */
-    public static final Boolean EMP_STATUS_DISABLE = false;
+    public static final Integer EMP_STATUS_DISABLE = 0;
 
     /**
      * 角色编码：运营员

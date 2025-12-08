@@ -46,4 +46,11 @@ public interface VendingMachineService extends IService<VendingMachine> {
      * @return
      */
     int deleteVendingMachineByIds(Long[] ids);
+
+    /**
+     * 根据设备编号查询售货机设备
+     * @param innerCode
+     * @return
+     */
+    VendingMachine selectVendingMachineByInnerCode(String innerCode);
 }

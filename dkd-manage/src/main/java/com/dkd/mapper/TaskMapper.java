@@ -47,4 +47,6 @@ public interface TaskMapper extends BaseMapper<Task> {
      * @return 影响行数
      */
     int deleteTaskByIds(Long[] taskIds);
+
+    int cancelTask(Task task);
 }

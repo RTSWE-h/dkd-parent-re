@@ -75,5 +75,10 @@ public class TaskController extends BaseController {
         return toAjax(taskService.deleteTaskByIds(taskIds));
     }
 
+    @PutMapping("/cancel")
+    public AjaxResult cancel(@RequestBody Task task){
+        return toAjax(taskService.cancelTask(task));
+    }
+
 
 }

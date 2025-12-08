@@ -41,4 +41,9 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
     public int deleteTaskByIds(Long[] taskIds) {
         return getBaseMapper().deleteTaskByIds(taskIds);
     }
+
+    @Override
+    public int cancelTask(Task task) {
+        return getBaseMapper().cancelTask(task);
+    }
 }

@@ -50,7 +50,7 @@
         </trim>
     </insert>
 
-    <insert id="insertChannelBatch" parameterType="java.util.List">
+    <insert id="insertChannelBatch" parameterType="java.util.List" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO tb_channel (
             channel_code, sku_id, vm_id, inner_code, max_capacity,
             current_capacity, last_supply_time, create_time, update_time
