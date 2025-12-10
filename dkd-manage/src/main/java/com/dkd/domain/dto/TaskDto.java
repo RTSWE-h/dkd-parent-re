@@ -3,6 +3,8 @@ package com.dkd.domain.dto;
 import com.dkd.domain.TaskDetails;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class TaskDto {
 

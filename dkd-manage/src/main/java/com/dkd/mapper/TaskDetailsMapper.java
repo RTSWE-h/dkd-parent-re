@@ -46,4 +46,6 @@ public interface TaskDetailsMapper extends BaseMapper<TaskDetails> {
      * @return 影响行数
      */
     int deleteTaskDetailsByIds(Long[] detailsIds);
+
+    int insertTaskDetailsBatch(List<TaskDetails> details);
 }

@@ -3,6 +3,7 @@ package com.dkd.service;
 
 import com.dkd.domain.Task;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.dkd.domain.dto.TaskDto;
 import com.dkd.domain.vo.TaskVo;
 
 import java.util.List;
@@ -29,10 +30,10 @@ public interface TaskService extends IService<Task> {
 
     /**
      * 新增工单
-     * @param task 工单信息
+     * @param taskDto 工单信息
      * @return 影响行数
      */
-    int insertTask(Task task);
+    int insertTask(TaskDto taskDto);
 
     /**
      * 修改工单

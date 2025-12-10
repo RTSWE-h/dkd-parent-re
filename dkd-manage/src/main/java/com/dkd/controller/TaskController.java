@@ -4,6 +4,7 @@ import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.domain.Task;
+import com.dkd.domain.dto.TaskDto;
 import com.dkd.domain.vo.TaskVo;
 import com.dkd.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,13 +45,13 @@ public class TaskController extends BaseController {
 
     /**
      * 新增工单
-     * @param task 工单信息
+     * @param taskDto 工单信息
      * @return 操作结果
      */
     @PreAuthorize("@ss.hasPermi('manage:task:add')")
     @PostMapping
-    public AjaxResult add(@RequestBody Task task){
-        return toAjax(taskService.insertTask(task));
+    public AjaxResult add(@RequestBody TaskDto taskDto){
+        return toAjax(taskService.insertTask(taskDto));
     }
 
     /**

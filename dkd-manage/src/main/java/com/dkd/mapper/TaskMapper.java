@@ -3,6 +3,7 @@ package com.dkd.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.dkd.domain.Task;
+import com.dkd.domain.dto.TaskDto;
 import com.dkd.domain.vo.TaskVo;
 
 import java.util.List;

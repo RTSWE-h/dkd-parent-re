@@ -46,4 +46,11 @@ public interface TaskDetailsService extends IService<TaskDetails> {
      * @return 影响行数
      */
     int deleteTaskDetailsByIds(Long[] detailsIds);
+
+    /**
+     *
+     * @param details
+     * @return
+     */
+    int insertTaskDetailsBatch(List<TaskDetails> details);
 }

@@ -27,7 +27,7 @@
         region_id,`desc`,product_type_id,assignor_id,addr,create_time,update_time
     </sql>
 
-    <insert id="insertTask" parameterType="com.dkd.domain.Task" keyProperty="taskId" useGeneratedKeys="true">
+    <insert id="insertTask" parameterType="com.dkd.domain.dto.TaskDto" keyProperty="taskId" useGeneratedKeys="true">
         insert into tb_task
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="taskId != null">task_id,</if>

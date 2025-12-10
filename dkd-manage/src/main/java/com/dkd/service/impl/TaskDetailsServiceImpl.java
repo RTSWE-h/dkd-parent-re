@@ -40,4 +40,9 @@ public class TaskDetailsServiceImpl extends ServiceImpl<TaskDetailsMapper, TaskD
     public int deleteTaskDetailsByIds(Long[] detailsIds) {
         return getBaseMapper().deleteTaskDetailsByIds(detailsIds);
     }
+
+    @Override
+    public int insertTaskDetailsBatch(List<TaskDetails> details) {
+        return getBaseMapper().insertTaskDetailsBatch(details);
+    }
 }

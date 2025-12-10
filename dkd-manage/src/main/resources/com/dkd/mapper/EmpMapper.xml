@@ -39,8 +39,8 @@
         <if test="mobile != null and mobile != ''">mobile,</if>
         <if test="image != null and image != ''">image,</if>
         <if test="status != null">status,</if>
-        <if test="createTime != null and createTime != ''">create_time,</if>
-        <if test="updateTime != null and updateTime != ''">update_time,</if>
+        <if test="createTime != null">create_time,</if>
+        <if test="updateTime != null">update_time,</if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
         <if test="id != null">#{id},</if>
@@ -53,8 +53,8 @@
         <if test="mobile != null and mobile != ''">#{mobile},</if>
         <if test="image != null and image != ''">#{image},</if>
         <if test="status != null">#{status},</if>
-        <if test="createTime != null and createTime != ''">#{createTime},</if>
-        <if test="updateTime != null and updateTime != ''">#{updateTime},</if>
+        <if test="createTime != null">#{createTime},</if>
+        <if test="updateTime != null">#{updateTime},</if>
     </trim>
 </insert>
 
