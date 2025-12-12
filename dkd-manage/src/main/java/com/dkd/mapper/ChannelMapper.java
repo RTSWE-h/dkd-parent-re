@@ -78,6 +78,13 @@ public interface ChannelMapper extends BaseMapper<Channel> {
      * @return 影响行数
      */
     int insertChannelBatch(List<Channel> channels);
+
+    /**
+     * 根据商品ID查询售货机货道数量
+     * @param skuIds
+     * @return
+     */
+    int countChannelBySkuIds(Long[] skuIds);
 }
 
 

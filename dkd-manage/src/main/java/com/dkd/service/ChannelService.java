@@ -69,4 +69,11 @@ public interface ChannelService extends IService<Channel> {
      * @return
      */
     int insertChannelBatch(List<Channel> channels);
+
+    /**
+     *  根据商品ID查询售货机货道信息
+     * @param skuIds
+     * @return
+     */
+    int countChannelBySkuIds(Long[] skuIds);
 }

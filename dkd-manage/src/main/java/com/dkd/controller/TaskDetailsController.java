@@ -35,7 +35,7 @@ public class TaskDetailsController extends BaseController {
      * @param detailsId 工单详情项ID
      * @return 工单详情项详情
      */
-    @PreAuthorize("@ss.hasPermi('manage:taskDetails:query')")
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:list')")
     @GetMapping("/{detailsId}")
     public AjaxResult getInfo(@PathVariable Long detailsId){
         return success(taskDetailsService.selectTaskDetailsById(detailsId));
@@ -72,5 +72,13 @@ public class TaskDetailsController extends BaseController {
     @DeleteMapping("/{detailsIds}")
     public AjaxResult remove(@PathVariable Long[] detailsIds){
         return toAjax(taskDetailsService.deleteTaskDetailsByIds(detailsIds));
+    }
+
+    @PreAuthorize("@ss.hasPermi('manage:taskDetails:list')")
+    @GetMapping("/byTaskId/{taskId}")
+    public AjaxResult getByTaskId(@PathVariable("taskId") Long taskId){
+        TaskDetails taskDetails = new TaskDetails();
+        taskDetails.setTaskId(taskId);
+        return success(taskDetailsService.selectTaskDetailsList(taskDetails));
     }
 }

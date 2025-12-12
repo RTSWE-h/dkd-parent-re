@@ -101,9 +101,24 @@ public class ChannelServiceImpl extends ServiceImpl<ChannelMapper, Channel>
         return getBaseMapper().updateChannelBatch(channelList);
     }
 
+    /**
+     * 批量新增售货机货道信息
+     * @param channels
+     * @return
+     */
     @Override
     public int insertChannelBatch(List<Channel> channels) {
         return getBaseMapper().insertChannelBatch(channels);
+    }
+
+    /**
+     * 根据商品ID查询售货机货道信息
+     * @param skuIds
+     * @return
+     */
+    @Override
+    public int countChannelBySkuIds(Long[] skuIds) {
+        return getBaseMapper().countChannelBySkuIds(skuIds);
     }
 }
 

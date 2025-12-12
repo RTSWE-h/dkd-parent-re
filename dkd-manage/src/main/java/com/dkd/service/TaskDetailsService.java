@@ -48,9 +48,9 @@ public interface TaskDetailsService extends IService<TaskDetails> {
     int deleteTaskDetailsByIds(Long[] detailsIds);
 
     /**
-     *
-     * @param details
+     * 批量插入工单详情
+     * @param taskDetailsList
      * @return
      */
-    int insertTaskDetailsBatch(List<TaskDetails> details);
+    int insertTaskDetailsBatch(List<TaskDetails> taskDetailsList);
 }

@@ -8,39 +8,39 @@ public class DkdContants {
     /**
      * 工单类型：投放工单
      */
-    public static final Long TASK_TYPE_DEPLOY = 1l;
+    public static final Integer TASK_TYPE_DEPLOY = 1;
 
     /**
      * 工单类型：补货工单
      */
-    public static final Long TASK_TYPE_SUPPLY = 2l;
+    public static final Integer TASK_TYPE_SUPPLY = 2;
 
     /**
      * 工单类型：维修工单
      */
-    public static final Long TASK_TYPE_REPAIR = 3l;
+    public static final Integer TASK_TYPE_REPAIR = 3;
 
     /**
      * 工单类型：撤机工单
      */
-    public static final Long TASK_TYPE_REVOKE = 4l;
+    public static final Integer TASK_TYPE_REVOKE = 4;
 
     /**
      * 工单状态：创建(待处理)
      */
-    public static final Long TASK_STATUS_CREATE = 1l;
+    public static final Integer TASK_STATUS_CREATE = 1;
     /**
      * 工单状态：进行
      */
-    public static final Long TASK_STATUS_PROGRESS = 2l;
+    public static final Integer TASK_STATUS_PROGRESS = 2;
     /**
      * 工单状态：取消
      */
-    public static final Long TASK_STATUS_CANCEL = 3l;
+    public static final Integer TASK_STATUS_CANCEL = 3;
     /**
      * 工单状态：完成
      */
-    public static final Long TASK_STATUS_FINISH = 4L;
+    public static final Integer TASK_STATUS_FINISH = 4;
 
     /**
      * 售货机状态：未投放

@@ -48,6 +48,13 @@
         </trim>
     </insert>
 
+    <insert id="insertSkuBatch">
+        insert into tb_sku in
+        <foreach collection="">
+
+        </foreach>
+    </insert>
+
     <update id="updateSku" parameterType="com.dkd.domain.Sku">
         UPDATE tb_sku
         <set>

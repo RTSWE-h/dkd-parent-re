@@ -1,14 +1,19 @@
 package com.dkd.controller;
 
+import com.dkd.common.annotation.Log;
 import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
+import com.dkd.common.enums.BusinessType;
+import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.domain.Sku;
 import com.dkd.service.SkuService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -69,4 +74,15 @@ public class SkuController extends BaseController {
     public AjaxResult remove(@PathVariable Long[] skuIds) {
         return toAjax(skuService.deleteSkuByIds(skuIds));
     }
+
+    @PreAuthorize("@ss.hasPermi('manage:sku:add')")
+    @Log(title = "商品管理", businessType = BusinessType.IMPORT)
+    @PostMapping("/import")
+    public AjaxResult importData(MultipartFile file) throws IOException {
+        ExcelUtil<Sku > util = new ExcelUtil<Sku>(Sku.class);
+        List<Sku> list = util.importExcel(file.getInputStream());
+        return toAjax(skuService.insertSkuBatch(list));
+    }
+
+
 }

@@ -46,4 +46,11 @@ public interface SkuMapper extends BaseMapper<Sku> {
      * @return
      */
     int deleteSkuByIds(Long[] skuIds);
+
+    /**
+     * 批量新增商品
+     * @param list
+     * @return
+     */
+    int insertSkuBatch(List<Sku> list);
 }

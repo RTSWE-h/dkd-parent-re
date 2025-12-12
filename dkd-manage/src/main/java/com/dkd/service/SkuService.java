@@ -45,4 +45,11 @@ public interface SkuService extends IService<Sku> {
      * @return
      */
     int deleteSkuByIds(Long[] skuIds);
+
+    /**
+     * 批量新增商品信息
+     * @param list
+     * @return
+     */
+    int insertSkuBatch(List<Sku> list);
 }

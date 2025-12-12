@@ -22,6 +22,13 @@ public interface TaskMapper extends BaseMapper<Task> {
     List<TaskVo> selectTaskVoList(Task task);
 
     /**
+     * 查询工单列表
+     * @param task 筛选条件
+     * @return 工单列表
+     */
+    List<Task> selectTaskList(Task task);
+
+    /**
      * 根据ID查询工单
      * @param taskId 工单ID
      * @return 工单信息
@@ -49,5 +56,5 @@ public interface TaskMapper extends BaseMapper<Task> {
      */
     int deleteTaskByIds(Long[] taskIds);
 
-    int cancelTask(Task task);
+
 }
