@@ -13,6 +13,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
@@ -35,6 +36,32 @@ public class SkuController extends BaseController {
         startPage();
         List<Sku> list = skuService.selectSkuList(sku);
         return getDataTable(list);
+    }
+
+    /**
+     * 导出商品管理列表
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:export')")
+    @Log(title = "商品管理", businessType = BusinessType.EXPORT)
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, Sku sku)
+    {
+        List<Sku> list = skuService.selectSkuList(sku);
+        ExcelUtil<Sku> util = new ExcelUtil<Sku>(Sku.class);
+        util.exportExcel(response, list, "商品管理数据");
+    }
+
+    /**
+     * 导入商品管理列表
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:add')")
+    @Log(title = "商品管理", businessType = BusinessType.IMPORT)
+    @PostMapping("/import")
+    public AjaxResult excelImport(MultipartFile file) throws Exception{
+        ExcelUtil<Sku> util = new ExcelUtil<Sku>(Sku.class);
+        List<Sku> skuList= util.importExcel(file.getInputStream());
+        // 批量新增
+        return toAjax(skuService.insertSkuBatch(skuList));
     }
 
     /**

@@ -1,9 +1,11 @@
 package com.dkd.controller;
 
+import cn.hutool.http.HttpResponse;
 import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.common.utils.SecurityUtils;
+import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.domain.Partner;
 import com.dkd.domain.vo.PartnerVo;
 import com.dkd.service.PartnerService;
@@ -11,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 @RestController
@@ -30,6 +33,17 @@ public class PartnerController extends BaseController {
         startPage();
         List<PartnerVo> voList = partnerService.selectPartnerVoList(partner);
         return getDataTable(voList);
+    }
+
+    /**
+     * 导出数据
+     */
+    @PreAuthorize("@ss.hasPermi('manage:partner:export')")
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, Partner partner) {
+        List<Partner> list = partnerService.selectPartnerList(partner);
+        ExcelUtil<Partner> util = new ExcelUtil<Partner>(Partner.class);
+        util.exportExcel(response, list, "合作商数据");
     }
 
     /**

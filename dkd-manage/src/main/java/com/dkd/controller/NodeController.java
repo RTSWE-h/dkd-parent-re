@@ -1,8 +1,11 @@
 package com.dkd.controller;
 
+import com.dkd.common.annotation.Log;
 import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.page.TableDataInfo;
+import com.dkd.common.enums.BusinessType;
+import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.domain.Node;
 import com.dkd.domain.vo.NodeVo;
 import com.dkd.service.NodeService;
@@ -10,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 @RestController
@@ -29,6 +33,19 @@ public class NodeController extends BaseController {
         startPage();
         List<NodeVo> voList = nodeService.selectNodeVoList(node);
         return getDataTable(voList);
+    }
+
+    /**
+     * 导出点位管理列表
+     */
+    @PreAuthorize("@ss.hasPermi('manage:node:export')")
+    @Log(title = "点位管理", businessType = BusinessType.EXPORT)
+    @PostMapping("/export")
+    public void export(HttpServletResponse response, Node node)
+    {
+        List<Node> list = nodeService.selectNodeList(node);
+        ExcelUtil<Node> util = new ExcelUtil<Node>(Node.class);
+        util.exportExcel(response, list, "点位管理数据");
     }
 
     /**
