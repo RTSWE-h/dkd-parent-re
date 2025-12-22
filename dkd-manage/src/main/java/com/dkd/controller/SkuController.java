@@ -102,14 +102,14 @@ public class SkuController extends BaseController {
         return toAjax(skuService.deleteSkuByIds(skuIds));
     }
 
-    @PreAuthorize("@ss.hasPermi('manage:sku:add')")
+    /*@PreAuthorize("@ss.hasPermi('manage:sku:add')")
     @Log(title = "商品管理", businessType = BusinessType.IMPORT)
     @PostMapping("/import")
     public AjaxResult importData(MultipartFile file) throws IOException {
         ExcelUtil<Sku > util = new ExcelUtil<Sku>(Sku.class);
         List<Sku> list = util.importExcel(file.getInputStream());
         return toAjax(skuService.insertSkuBatch(list));
-    }
+    }*/
 
 
 }
